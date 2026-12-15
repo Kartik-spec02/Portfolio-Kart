@@ -1,23 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>ARISE | SHADOW DEVELOPER</title>
-        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arise | Shadow Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
         <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<?xml version='1.0' encoding='UTF-8'?><svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><defs><filter id='glow' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='2' result='blur'/><feFlood flood-color='%237d12ff' flood-opacity='0.8' result='glow-color'/><feComposite in='glow-color' in2='blur' operator='in' result='glow-blur'/><feMerge><feMergeNode in='glow-blur'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><circle cx='32' cy='32' r='30' fill='%230a0a0a' stroke='%237d12ff' stroke-width='2' filter='url(%23glow)'/><text x='32' y='40' font-family='Cinzel Decorative, serif' font-size='26' fill='%23ffffff' text-anchor='middle' filter='url(%23glow)'>SD</text><circle cx='32' cy='32' r='12' fill='%237d12ff' fill-opacity='0.2'><animate attributeName='fill-opacity' values='0.1;0.3;0.1' dur='4s' repeatCount='indefinite'/></circle></svg>">
     <style>
-        :root { 
+        :root {
             --primary-color: #7d12ff;
             --secondary-color: #b145ff;
             --dark-color: #0a0a0a;
             --light-color: #ffffff;
             --text-glow: 0 0 10px var(--primary-color), 
-                         0 0 20px var(--secondary-color);
-                         
+                         0 0 20px var(--primary-color);
         }
 
-        *{
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -25,7 +24,7 @@
 
         body {
             font-family: 'Cinzel Decorative', serif;
-            background-color: var(--dark--color);
+            background-color: var(--dark-color);
             color: var(--light-color);
             min-height: 100vh;
             display: flex;
@@ -39,19 +38,30 @@
             width: 100%;
             padding: 1.5rem 0;
             background-color: rgba(10, 10, 10, 0.9);
-            box-shadow : 0 2px 15px var(--primary-color);
-            z-index: 1000;
+            border-bottom: 2px solid var(--primary-color);
+            box-shadow: 0 2px 15px var(--primary-color);
+            z-index: 100;
             text-align: center;
+        }
+
+        .navbar-title {
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: var(--light-color);
+            text-shadow: var(--text-glow);
+            text-transform: uppercase;
+            animation: pulse 2s infinite alternate;
         }
 
         @keyframes pulse {
             0% {
-                text-shadow: 0 0 10px var(--primary-color), 
-                             0 0 20px var(--secondary-color);
+                text-shadow: 0 0 10px var(--primary-color),
+                             0 0 20px var(--primary-color);
             }
             100% {
-                text-shadow: 0 0 15px var(--primary-color), 
-                             0 0 25px var(--secondary-color),
+                text-shadow: 0 0 15px var(--primary-color),
+                             0 0 25px var(--primary-color),
                              0 0 35px var(--primary-color);
             }
         }
@@ -65,13 +75,232 @@
 
         .welcome-container {
             text-align: center;
-            z-index: center;
+            z-index: 2;
             padding: 2rem;
         }
 
         .question {
             font-size: 3rem;
-            margin-bottom: 1rem;
+            margin-bottom: 3rem;
             text-shadow: var(--text-glow);
             letter-spacing: 2px;
+            line-height: 1.3;
         }
+
+        .arise-button {
+            padding: 1.5rem 4rem;
+            font-size: 2.5rem;
+            background: transparent;
+            color: var(--light-color);
+            border: 4px solid var(--primary-color);
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cinzel Decorative', serif;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px var(--primary-color),
+                       inset 0 0 10px var(--primary-color);
+        }
+
+        .arise-button:hover {
+            background-color: rgba(125, 18, 255, 0.2);
+            box-shadow: 0 0 25px var(--primary-color),
+                       inset 0 0 15px var(--primary-color);
+            text-shadow: var(--text-glow);
+        }
+
+        .background-effects {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .smoke-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .smoke {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at center, 
+                      rgba(125,18,255,0.1) 0%, 
+                      rgba(0,0,0,0) 70%);
+            opacity: 0.7;
+            animation: smoke-drift 60s infinite linear;
+        }
+
+        .smoke:nth-child(2) {
+            animation-delay: 15s;
+            transform: scale(1.2);
+        }
+
+        .smoke:nth-child(3) {
+            animation-delay: 30s;
+            transform: scale(0.8);
+        }
+
+        @keyframes smoke-drift {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.5;
+            }
+            25% {
+                transform: translate(-5%, -5%) scale(1.1);
+                opacity: 0.7;
+            }
+            50% {
+                transform: translate(5%, 5%) scale(0.9);
+                opacity: 0.5;
+            }
+            75% {
+                transform: translate(5%, -5%) scale(1.05);
+                opacity: 0.6;
+            }
+            100% {
+                transform: translate(0, 0) scale(1);
+                opacity: 0.5;
+            }
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 150px;
+            overflow: hidden;
+            z-index: 1;
+            pointer-events: none;
+        }
+        
+        .grey-smoke {
+            position: absolute;
+            bottom: -100px;
+            width: 200%;
+            height: 250px;
+            background: transparent;
+        }
+        
+        .grey-smoke::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(0deg, rgba(120, 120, 120, 0.8) 0%, rgba(80, 80, 80, 0.3) 40%, transparent 100%);
+            filter: blur(20px);
+            animation: smoke-rise 15s infinite alternate;
+        }
+        
+        .grey-smoke:nth-child(1) {
+            left: -50%;
+            animation-delay: 0s;
+        }
+        
+        .grey-smoke:nth-child(2) {
+            left: 0%;
+            animation-delay: 5s;
+        }
+        
+        .grey-smoke:nth-child(3) {
+            left: 50%;
+            animation-delay: 10s;
+        }
+        
+        @keyframes smoke-rise {
+            0% {
+                transform: translateY(10px) scaleX(1.1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translateY(-15px) scaleX(0.9);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-30px) scaleX(1.2);
+                opacity: 0.5;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-title {
+                font-size: 1.5rem;
+            }
+            
+            .question {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+            
+            .arise-button {
+                padding: 1rem 2rem;
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .navbar-title {
+                font-size: 1.2rem;
+            }
+            
+            .question {
+                font-size: 1.5rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .arise-button {
+                padding: 0.8rem 1.5rem;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-title">Developers Association</div>
+    </nav>
+
+    <div class="main-content">
+        <div class="background-effects">
+            <div class="smoke-container">
+                <div class="smoke"></div>
+                <div class="smoke"></div>
+                <div class="smoke"></div>
+            </div>
+            
+            <div class="moving-shadows">
+                <div class="shadow"></div>
+                <div class="shadow"></div>
+                <div class="shadow"></div>
+                <div class="shadow"></div>
+            </div>
+        </div>
+        
+        <div class="welcome-container">
+            <p class="question">Do you wish to arise<br>the Shadow Developer?</p>
+            <button class="arise-button" id="ariseButton">ARISE</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('ariseButton').addEventListener('click', function() {
+            this.style.transform = 'scale(0.95)';
+
+            sessionStorage.setItem('visitedWelcome', 'true');
+            window.location.href = 'main.html';
+        });
+    </script>
+</body>
+</html>
