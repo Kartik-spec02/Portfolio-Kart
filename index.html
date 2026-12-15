@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>ARISE | SHADOW DEVELOPER</title>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+        <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<?xml version='1.0' encoding='UTF-8'?><svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><defs><filter id='glow' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='2' result='blur'/><feFlood flood-color='%237d12ff' flood-opacity='0.8' result='glow-color'/><feComposite in='glow-color' in2='blur' operator='in' result='glow-blur'/><feMerge><feMergeNode in='glow-blur'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><circle cx='32' cy='32' r='30' fill='%230a0a0a' stroke='%237d12ff' stroke-width='2' filter='url(%23glow)'/><text x='32' y='40' font-family='Cinzel Decorative, serif' font-size='26' fill='%23ffffff' text-anchor='middle' filter='url(%23glow)'>SD</text><circle cx='32' cy='32' r='12' fill='%237d12ff' fill-opacity='0.2'><animate attributeName='fill-opacity' values='0.1;0.3;0.1' dur='4s' repeatCount='indefinite'/></circle></svg>">
+    <style>
+        :root { 
+            --primary-color: #7d12ff;
+            --secondary-color: #b145ff;
+            --dark-color: #0a0a0a;
+            --light-color: #ffffff;
+            --text-glow: 0 0 10px var(--primary-color), 
+                         0 0 20px var(--secondary-color);
+                         
+        }
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cinzel Decorative', serif;
+            background-color: var(--dark--color);
+            color: var(--light-color);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .navbar {
+            position: relative;
+            width: 100%;
+            padding: 1.5rem 0;
+            background-color: rgba(10, 10, 10, 0.9);
+            box-shadow : 0 2px 15px var(--primary-color);
+            z-index: 1000;
+            text-align: center;
+        }
+
+        @keyframes pulse {
+            0% {
+                text-shadow: 0 0 10px var(--primary-color), 
+                             0 0 20px var(--secondary-color);
+            }
+            100% {
+                text-shadow: 0 0 15px var(--primary-color), 
+                             0 0 25px var(--secondary-color),
+                             0 0 35px var(--primary-color);
+            }
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .welcome-container {
+            text-align: center;
+            z-index: center;
+            padding: 2rem;
+        }
+
+        .question {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: var(--text-glow);
+            letter-spacing: 2px;
+        }
