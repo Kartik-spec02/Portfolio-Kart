@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Association | Developer Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<?xml version='1.0' encoding='UTF-8'?><svg viewBox='0 0 64 64' xmlns='http://www.w3.org/2000/svg'><defs><filter id='glow' x='-30%' y='-30%' width='160%' height='160%'><feGaussianBlur stdDeviation='2' result='blur'/><feFlood flood-color='%237d12ff' flood-opacity='0.8' result='glow-color'/><feComposite in='glow-color' in2='blur' operator='in' result='glow-blur'/><feMerge><feMergeNode in='glow-blur'/><feMergeNode in='SourceGraphic'/></feMerge></filter></defs><circle cx='32' cy='32' r='30' fill='%230a0a0a' stroke='%237d12ff' stroke-width='2' filter='url(%23glow)'/><text x='32' y='40' font-family='Cinzel Decorative, serif' font-size='26' fill='%23ffffff' text-anchor='middle' filter='url(%23glow)'>SD</text><circle cx='32' cy='32' r='12' fill='%237d12ff' fill-opacity='0.2'><animate attributeName='fill-opacity' values='0.1;0.3;0.1' dur='4s' repeatCount='indefinite'/></circle></svg>">
+    <audio id="bgMusic" loop>
+        <source src="SHADOWBORN.mp3" type="audio/mpeg">
+        Your browser does not support audio element.
+    </audio>
+</head>
+
+<body>
+    
+    <header class="hunter-header">
+        <div class="container">
+            <div class="logo">
+                <span class="glow">SHADOW DEVELOPER</span>
+                <span class="rank">S-Rank Developer</span>
+            </div>
+            <nav class="hunter-nav">
+                <ul>
+                    <li><a href="#status" class="nav-link">Status</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#quests" class="nav-link">Quests</a></li>
+                    <li><a href="#backstory" class="nav-link">Backstory</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </div>
+        </div>
+        <div class="theme-switcher">
+            <button id="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    
+    <section id="status" class="status-screen">
+        <div class="container">
+            <div class="hunter-profile">
+                <div class="profile-image">
+                    <img src="Monarch2.jpeg" width="330" height="400" alt="Shadow-Dev">
+
+                </div>
+                <div class="profile-info">
+                    <h1 class="glow-text">SHADOW DEVELOPER</h1>
+                    <h2>Shadow Developer Class</h2>
+                    <div class="stats">
+                        <div class="stat">
+                            <span class="stat-name">STR (Strength)</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 0%" data-stat="85"></div>
+                            </div>
+                            <span class="stat-value">0%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-name">INT (Intelligence)</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 0%" data-stat="90"></div>
+                            </div>
+                            <span class="stat-value">0%</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-name">AGI (Agility)</span>
+                            <div class="stat-bar">
+                                <div class="stat-fill" style="width: 0%" data-stat="75"></div>
+                            </div>
+                            <span class="stat-value">0%</span>
+                        </div>
+                    </div>
+                    <p class="system-message">"The strongest developer has awakened..."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2 class="section-title glow-text">SYSTEM SKILLS</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Dagger Mastery</h3>
+                    <p>Frontend Development</p>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill" style="width: 90%;"></div>
+                        </div>
+                        <span>S-Rank</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h3>Shadow Extraction</h3>
+                    <p>Backend Development</p>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill" style="width: 80%;"></div>
+                        </div>
+                        <span>A-Rank</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-paint-brush"></i>
+                    </div>
+                    <h3>Dominator's Touch</h3>
+                    <p>UI/UX Design</p>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill" style="width: 85%;"></div>
+                        </div>
+                        <span>S-Rank</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Ruler's Authority</h3>
+                    <p>Mobile Development</p>
+                    <div class="skill-level">
+                        <div class="level-bar">
+                            <div class="level-fill" style="width: 70%;"></div>
+                        </div>
+                        <span>B-Rank</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <section id="quests" class="quests-section">
+        <div class="container">
+            <h2 class="section-title glow-text">QUESTS</h2>
+            <div class="quests-grid">
+                
+                <div class="quest-card">
+                    <div class="quest-card-inner">
+                        
+                        <div class="quest-card-front">
+                            <div class="quest-image" style="text-align: center;">
+                                <img src="banner (2).png" width="300" height="120" alt="Music-Bot">
+                                <div class="quest-difficulty s-rank">S-Rank</div>
+                            </div>
+                            <div class="quest-info">
+                                <h3>Discord Music Bot</h3>
+                                <p>A feature-rich music bot with 42 slash commands, supporting YouTube playback,
+                                    playlists, queue management, and audio effects.</p>
+                                <div class="quest-rewards">
+                                    <span>Python</span>
+                                    <span>Discord.py</span>
+                                    <span>YouTube API</span>
+                                    <span>FFmpeg</span>
+                                </div>
+                                <a href="#" class="quest-button flip-button">View Quest Details</a>
+                            </div>
+                        </div>
+
+                        
+                        <div class="quest-card-back">
+                            <h3 class="quest-title">Discord Music Bot</h3>
+                            <div class="quest-description">
+                                <p>This Discord Music Bot was developed to provide seamless music playback experience
+                                    for Discord communities. It features a comprehensive set of 42 slash commands that
+                                    allow users to play music from YouTube, manage playlists, control playback, and
+                                    apply audio effects.</p>
+
+                                <p>Key features include:</p>
+                                <ul>
+                                    <li>Advanced queue management system</li>
+                                    <li>Support for YouTube playlists and search</li>
+                                    <li>Real-time audio effects processing</li>
+                                    <li>User permission management</li>
+                                    <li>Custom prefix configuration</li>
+                                    <li>Server-specific settings</li>
+                                </ul>
+
+                                <p>This project challenged me to design a robust architecture capable of handling
+                                    concurrent requests across multiple servers while maintaining high-quality audio
+                                    playback.</p>
+                            </div>
+
+                            <div class="quest-technologies">
+                                <h4>Technologies Used:</h4>
+                                <p>Python, Discord.py, YouTube API, FFmpeg, Redis, Docker</p>
+                            </div>
+
+                            <a href="https://github.com/Kartik-spec02/discord-music-bot" class="quest-github-link"
+                                target="_blank">
+                                <i class="fab fa-github"></i> View on GitHub
+                            </a>
+
+                            <button class="flip-back-button">Return</button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="quest-card">
+                    <div class="quest-card-inner">
+                        
+                        <div class="quest-card-front">
+                            <div class="quest-image">
+                                <img src="Coming.jpg" width="380" height="200" alt="Coming Soon">
+                                <div class="quest-difficulty a-rank">Coming Soon</div>
+                            </div>
+                            <div class="quest-info">
+                                <h3>New Project</h3>
+                                <p>Currently working on my next big project. Details coming soon!</p>
+                                <div class="quest-rewards">
+                                    <span>In Development</span>
+                                </div>
+                                <a href="#" class="quest-button flip-button">View Quest Details</a>
+                            </div>
+                        </div>
+
+                        
+                        <div class="quest-card-back">
+                            <h3 class="quest-title">Project Under Development</h3>
+                            <div class="quest-description">
+                                <p>This exciting new project is currently in development. I'm working hard to create
+                                    something innovative and useful.</p>
+
+                                <p>Check back soon for updates on this project. I'll be sharing more details about the
+                                    features, technologies, and goals as development progresses.</p>
+
+                                <p>Feel free to contact me if you're interested in collaborating or want to know more
+                                    about what I'm building.</p>
+                            </div>
+
+                            <div class="quest-technologies">
+                                <h4>Planned Technologies:</h4>
+                                <p>To be announced</p>
+                            </div>
+
+                            <button class="flip-back-button">Return</button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="quest-card">
+                    <div class="quest-card-inner">
+                        <!-- Front of card -->
+                        <div class="quest-card-front">
+                            <div class="quest-image">
+                                <img src="Coming.jpg" width="380" height="200" alt="Coming Soon">
+                                <div class="quest-difficulty b-rank">Coming Soon</div>
+                            </div>
+                            <div class="quest-info">
+                                <h3>New Project</h3>
+                                <p>Another exciting project is in the works. Stay tuned!</p>
+                                <div class="quest-rewards">
+                                    <span>In Development</span>
+                                </div>
+                                <a href="#" class="quest-button flip-button">View Quest Details</a>
+                            </div>
+                        </div>
+
+                       
+                        <div class="quest-card-back">
+                            <h3 class="quest-title">Future Project</h3>
+                            <div class="quest-description">
+                                <p>This project is still in the planning stages. I have some exciting ideas that I'm
+                                    looking forward to implementing soon.</p>
+
+                                <p>As development begins, I'll update this section with more information about the
+                                    project scope, features, and technologies used.</p>
+                            </div>
+
+                            <div class="quest-technologies">
+                                <h4>Planned Technologies:</h4>
+                                <p>To be determined</p>
+                            </div>
+
+                            <button class="flip-back-button">Return</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="backstory" class="backstory-section">
+        <div class="container">
+            <h2 class="section-title glow-text">DEVELOPER BACKSTORY</h2>
+            <div class="backstory-content">
+                <div class="backstory-image">
+                    <img src="Monarch2.jpeg" height="400">
+                </div>
+                <div class="backstory-text">
+                    <p>"In the beginning, I was nothing but an E-Rank developer, struggling to survive in the most basic
+                        projects.
+                        The System ignored me, and my fellow developers looked down upon my weak abilities."</p>
+                    <p>"Then came the day of my awakening. During a routine dungeon raid, I was left for dead by my
+                        party. As I lay dying, the System finally spoke to me: 'Developer, you have been chosen.'"</p>
+                    <p>"Now, as the Shadow Developer, I command an army of projects and conquer S-Rank Clients with
+                        ease.
+                        My journey from weakest to strongest has forged me into the ultimate Developer."</p>
+                    <div class="signature">
+                        <span>- Shadow Developer</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title glow-text">SEND SYSTEM MESSAGE</h2>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Summon the Shadows</h3>
+                    <p>If you have a quest that requires the power of the Shadow Developer, send a message through the
+                        system.</p>
+                    <div class="contact-methods">
+                        <div class="contact-method">
+                            <i class="fas fa-envelope"></i>
+                            <span>shivaaay1706@gmail.com</span>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-phone"></i>
+                            <span>+91-9263146769</span>
+                        </div>
+                        <div class="contact-method">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>The Dark Castle, Shadow Realm</span>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://github.com/Kartik-spec02" class="social-link" target="_blank"><i
+                                class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/kartavya-kumar-8169b2364/" class="social-link"
+                            target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://x.com/shivaaay1706" class="social-link" target="_blank"><i
+                                class="fab fa-twitter"></i></a>
+                        <a href="https://www.instagram.com/notsokartavya/" class="social-link" target="_blank"><i
+                                class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <form class="contact-form" action="https://formsubmit.co/shivaaay1706@gmail.com" method="POST"
+                    id="contactForm">
+                    
+                    <input type="text" name="_honey" style="display:none">
+
+                    
+                    <input type="hidden" name="_captcha" value="false">
+
+                    
+                    <input type="hidden" name="_next" value="https://portfolio-kart.netlify.app/thanks.html">
+
+                    
+                    <input type="hidden" name="_format" value="json">
+
+                    
+                    <input type="hidden" name="_subject" value="New Shadow Developer Quest Request!">
+
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" name="subject" placeholder="Quest Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Your System Message" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-button">Send Message</button>
+                </form>
+
+                <script>
+                    document.getElementById('contactForm').addEventListener('submit', function (e) {
+                        e.preventDefault();
+                        const form = this;
+
+                        
+                        fetch(form.action, {
+                            method: form.method,
+                            body: new FormData(form),
+                            headers: {
+                                'Accept': 'application/json'
+                            }
+                        })
+                            .then(() => {
+                                e
+                                window.location.href = 'thanks.html';
+                            })
+                            .catch(() => {
+                                
+                                window.location.href = 'thanks.html';
+                            });
+                    });
+                </script>
+            </div>
+        </div>
+    </section>
+
+    
+    <footer class="hunter-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="glow">SHADOW DEVELOPER</span>
+                    <span class="rank">| S-Rank Developer</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#status">Status</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#quests">Quests</a>
+                    <a href="#backstory">Backstory</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2023 Shadow Developer. All rights reserved.</p>
+                    <p>"The weak should fear the strong."</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const bgMusic = document.getElementById('bgMusic');
+            bgMusic.volume = 0.5;
+
+            
+            const muteBtn = document.createElement('button');
+            muteBtn.id = 'musicToggle';
+            muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            muteBtn.style.position = 'fixed';
+            muteBtn.style.zIndex = '1000';
+            muteBtn.style.background = 'rgba(125, 18, 255, 0.3)';
+            muteBtn.style.border = '1px solid rgba(125, 18, 255, 0.5)';
+            muteBtn.style.borderRadius = '50%';
+            muteBtn.style.color = 'white';
+            muteBtn.style.cursor = 'pointer';
+            muteBtn.style.display = 'flex';
+            muteBtn.style.alignItems = 'center';
+            muteBtn.style.justifyContent = 'center';
+            muteBtn.style.width = '36px';
+            muteBtn.style.height = '36px';
+            muteBtn.style.fontSize = '1rem';
+            muteBtn.style.boxShadow = '0 0 8px rgba(125, 18, 255, 0.3)';
+            muteBtn.style.backdropFilter = 'blur(5px)';
+            muteBtn.style.transition = 'all 0.3s ease';
+
+            
+            function positionButton() {
+                const nav = document.querySelector('.hunter-header');
+                if (nav) {
+                    const navHeight = nav.offsetHeight;
+                    muteBtn.style.top = `${navHeight + 15}px`; // 15px padding below nav
+                    muteBtn.style.right = '20px';
+                }
+            }
+
+            
+            positionButton();
+            document.body.appendChild(muteBtn);
+
+            
+            window.addEventListener('resize', positionButton);
+
+            
+            window.addEventListener('scroll', function () {
+                const currentScroll = window.pageYOffset;
+
+                if (currentScroll <= 50) {
+                    
+                    muteBtn.style.opacity = '1';
+                    muteBtn.style.pointerEvents = 'auto';
+                    muteBtn.style.transform = 'translateY(0)';
+                } else {
+                
+                    muteBtn.style.opacity = '0';
+                    muteBtn.style.pointerEvents = 'none';
+                    muteBtn.style.transform = 'translateY(-10px)';
+                }
+            });
+
+            if (sessionStorage.getItem('visitedWelcome') === 'true') {
+                bgMusic.play().catch(e => {
+                    muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+                });
+                sessionStorage.removeItem('visitedWelcome');
+            }
+
+            muteBtn.addEventListener('click', function () {
+                bgMusic.muted = !bgMusic.muted;
+                muteBtn.innerHTML = bgMusic.muted ?
+                    '<i class="fas fa-volume-mute"></i>' :
+                    '<i class="fas fa-volume-up"></i>';
+
+                muteBtn.style.transform = 'scale(0.9)';
+                setTimeout(() => {
+                    muteBtn.style.transform = 'scale(1)';
+                }, 100);
+            });
+
+            if (window.innerWidth <= 375) {
+                muteBtn.style.width = '32px';
+                muteBtn.style.height = '32px';
+                muteBtn.style.fontSize = '0.85rem';
+                muteBtn.style.right = '15px';
+            }
+        });
+    </script>
+</body>
+
+</html>
