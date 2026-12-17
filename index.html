@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Developers Association | Arise</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&display=swap"
+    <title>Shadow Developer | Arise</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
         rel="stylesheet">
     <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%230a0a0a' stroke='%237d12ff' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='serif' font-size='26' font-weight='700' fill='%23ffffff'%3ESD%3C/text%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%23000000' stroke='%237d12ff' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='serif' font-size='26' font-weight='700' fill='%23ffffff'%3ESD%3C/text%3E%3C/svg%3E">
     <style>
         :root {
             --primary-color: #7d12ff;
             --secondary-color: #b145ff;
             --primary-rgb: 125, 18, 255;
             --secondary-rgb: 177, 69, 255;
-            --dark-color: #0a0a0a;
+            --dark-color: #000000;
             --light-color: #ffffff;
             --text-glow: 0 0 8px rgba(var(--primary-rgb), 0.75), 0 0 20px rgba(var(--secondary-rgb), 0.42);
         }
@@ -31,33 +33,11 @@
             flex-direction: column;
             overflow-x: hidden;
             position: relative;
-            background: var(--dark-color);
+            background: #000000;
             color: var(--light-color);
-            font-family: 'Inter', sans-serif;
-            font-weight: 500;
+            font-family: 'Open Sans', sans-serif;
+            font-weight: 400;
             line-height: 1.7;
-        }
-
-        .navbar {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            padding: 1.25rem 1rem 1.1rem;
-            background: rgba(10, 10, 10, 0.92);
-            border-bottom: 1px solid rgba(var(--secondary-rgb), 0.42);
-            box-shadow: 0 2px 14px rgba(var(--primary-rgb), 0.2);
-            text-align: center;
-        }
-
-        .navbar-title {
-            color: var(--light-color);
-            font-family: 'Cinzel Decorative', serif;
-            font-size: clamp(1.1rem, 3vw, 1.8rem);
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            line-height: 1.35;
-            text-shadow: var(--text-glow);
-            text-transform: uppercase;
         }
 
         .main-content {
@@ -67,40 +47,52 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 70vh;
-            padding: 4rem 1.25rem 7rem;
+            min-height: 75vh;
+            padding: 5rem 1.25rem 7rem;
         }
 
         .welcome-container {
-            width: min(900px, 100%);
+            width: min(760px, 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(1.6rem, 3vw, 2.5rem);
             padding: 2rem;
             text-align: center;
         }
 
         .question {
-            margin-bottom: 2rem;
+            max-width: 26ch;
             color: var(--light-color);
-            font-family: 'Cinzel Decorative', serif;
-            font-size: clamp(2.2rem, 5.3vw, 4.3rem);
-            font-weight: 700;
-            letter-spacing: 0.045em;
-            line-height: 1.35;
+            font-family: 'Fraunces', serif;
+            font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+            font-weight: 600;
+            letter-spacing: 0.015em;
+            line-height: 1.45;
             text-shadow: var(--text-glow);
+        }
+
+        .entry-description {
+            max-width: 58ch;
+            color: rgba(235, 231, 248, 0.82);
+            font-size: clamp(1rem, 1.6vw, 1.1rem);
+            line-height: 1.9;
+            letter-spacing: 0.01em;
         }
 
         .arise-button {
             position: relative;
-            padding: 1rem 2.5rem;
+            padding: 0.9rem 2.2rem;
             border: 2px solid var(--primary-color);
             border-radius: 4px;
             background: rgba(var(--primary-rgb), 0.08);
             box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.38), inset 0 0 8px rgba(var(--primary-rgb), 0.18);
             color: var(--light-color);
             cursor: pointer;
-            font-family: 'Cinzel Decorative', serif;
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: 0.14em;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 1.05rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
             text-shadow: 0 0 8px rgba(var(--secondary-rgb), 0.32);
             text-transform: uppercase;
             transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
@@ -111,7 +103,7 @@
             display: inline-block;
             margin-left: 0.8rem;
             color: var(--secondary-color);
-            font-family: 'Inter', sans-serif;
+            font-family: 'Open Sans', sans-serif;
             transition: transform 0.25s ease;
         }
 
@@ -130,61 +122,10 @@
             outline-offset: 4px;
         }
 
-        .background-effects {
-            position: fixed;
-            inset: 0;
-            z-index: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-
-        .smoke {
-            position: absolute;
-            inset: -15%;
-            background: radial-gradient(ellipse at center, rgba(var(--primary-rgb), 0.16) 0%, transparent 68%);
-            animation: smoke-drift 60s infinite linear;
-            opacity: 0.45;
-        }
-
-        .smoke:nth-child(2) {
-            animation-delay: -20s;
-            transform: scale(1.2);
-        }
-
-        .smoke:nth-child(3) {
-            animation-delay: -40s;
-            transform: scale(0.8);
-        }
-
-        .footer-smoke {
-            position: absolute;
-            right: -15%;
-            bottom: -180px;
-            left: -15%;
-            height: 320px;
-            background: radial-gradient(ellipse at bottom, rgba(var(--secondary-rgb), 0.2), transparent 68%);
-            filter: blur(24px);
-            animation: smoke-rise 15s infinite alternate ease-in-out;
-        }
-
-        @keyframes smoke-drift {
-            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.34; }
-            50% { transform: translate(2%, -2%) scale(1.08); opacity: 0.48; }
-        }
-
-        @keyframes smoke-rise {
-            from { transform: translateY(12px) scaleX(0.95); opacity: 0.25; }
-            to { transform: translateY(-22px) scaleX(1.08); opacity: 0.42; }
-        }
-
         @media (max-width: 600px) {
-            .navbar {
-                padding: 1rem 0.75rem;
-            }
-
             .main-content {
-                min-height: 68vh;
-                padding: 3rem 1rem 6rem;
+                min-height: 70vh;
+                padding: 4rem 1rem 5rem;
             }
 
             .welcome-container {
@@ -192,13 +133,17 @@
             }
 
             .question {
-                font-size: clamp(1.7rem, 8vw, 2.5rem);
-                line-height: 1.45;
+                font-size: clamp(1.4rem, 6vw, 2rem);
+                line-height: 1.55;
+            }
+
+            .entry-description {
+                font-size: 0.98rem;
             }
 
             .arise-button {
-                padding: 0.85rem 1.8rem;
-                font-size: 1rem;
+                padding: 0.75rem 1.6rem;
+                font-size: 0.9rem;
             }
         }
 
@@ -215,20 +160,10 @@
     </style>
 </head>
 <body>
-    <header class="navbar">
-        <div class="navbar-title">Developers Association</div>
-    </header>
-
     <main class="main-content">
-        <div class="background-effects" aria-hidden="true">
-            <div class="smoke"></div>
-            <div class="smoke"></div>
-            <div class="smoke"></div>
-            <div class="footer-smoke"></div>
-        </div>
-
         <section class="welcome-container" aria-labelledby="welcome-title">
-            <h1 class="question" id="welcome-title">Enter the Developer's Inventory</h1>
+            <h1 class="question" id="welcome-title">Every dungeon keeps its history in runes.</h1>
+            <p class="entry-description">These are mine: projects I build, lessons I learn, and ideas I explore across systems, cybersecurity, and AI/ML.</p>
             <button class="arise-button" id="ariseButton" type="button">Arise</button>
         </section>
     </main>
