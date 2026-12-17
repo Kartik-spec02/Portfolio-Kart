@@ -91,42 +91,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const statsSection = document.querySelector(".status-screen");
-  const statBars = document.querySelectorAll(".stat-fill");
-  const statValues = document.querySelectorAll(".stat-value");
-
-  function animateStats() {
-    const sectionTop = statsSection.getBoundingClientRect().top;
-    const windowHeight = window.innerHeight;
-
-    if (sectionTop < windowHeight - 100) {
-      statBars.forEach((bar, index) => {
-        const width = bar.getAttribute("data-stat");
-        bar.style.width = width + "%";
-
-        let start = 0;
-        const end = parseInt(width);
-        const duration = 1500;
-        const increment = end / (duration / 16);
-
-        const timer = setInterval(() => {
-          start += increment;
-          statValues[index].textContent = Math.round(start) + "%";
-          if (start >= end) {
-            statValues[index].textContent = end + "%";
-            clearInterval(timer);
-          }
-        }, 16);
-      });
-
-      window.removeEventListener("scroll", animateStats);
-    }
-  }
-
-  animateStats();
-
-  window.addEventListener("scroll", animateStats);
-
   const contactForm = document.querySelector(".contact-form");
 
   if (contactForm) {
