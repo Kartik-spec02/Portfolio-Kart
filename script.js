@@ -237,6 +237,28 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
+  const devArenaComingSoonDialog = document.getElementById(
+    "devArenaComingSoonDialog"
+  );
+  const devArenaComingSoonTrigger = document.querySelector(
+    ".devarena-coming-soon-trigger"
+  );
+  const devArenaComingSoonClose = devArenaComingSoonDialog.querySelector(
+    ".coming-soon-dialog-close"
+  );
+
+  devArenaComingSoonTrigger.addEventListener("click", () => {
+    devArenaComingSoonDialog.showModal();
+  });
+  devArenaComingSoonClose.addEventListener("click", () => {
+    devArenaComingSoonDialog.close();
+  });
+  devArenaComingSoonDialog.addEventListener("click", (event) => {
+    if (event.target === devArenaComingSoonDialog) {
+      devArenaComingSoonDialog.close();
+    }
+  });
+
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape") {
       const flippedCards = document.querySelectorAll(".quest-card.flipped");

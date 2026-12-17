@@ -1086,6 +1086,64 @@ h1, h2, h3, h4, h5, h6 {
 .quest-github-link:hover {
     text-decoration: underline;
 }
+
+.devarena-coming-soon-trigger {
+    padding: 0;
+    background: none;
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
+.devarena-coming-soon-trigger:focus-visible {
+    outline: 2px solid var(--secondary-color);
+    outline-offset: 4px;
+}
+
+.coming-soon-dialog {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    margin: auto;
+    padding: 28px;
+    border: 1px solid var(--primary-color);
+    border-radius: 12px;
+    background: var(--dark-color);
+    color: var(--light-color);
+    box-shadow: 0 0 24px rgba(125, 18, 255, 0.55);
+    text-align: center;
+}
+
+.coming-soon-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.coming-soon-dialog h2 {
+    margin-bottom: 12px;
+    color: var(--secondary-color);
+    text-shadow: 0 0 12px var(--primary-color);
+}
+
+.coming-soon-dialog p {
+    margin-bottom: 20px;
+}
+
+.coming-soon-dialog-close {
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 5px;
+    background: var(--primary-color);
+    color: var(--light-color);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.coming-soon-dialog-close:hover {
+    background: var(--secondary-color);
+}
+
 .quest-info {
     padding: 20px;
     flex: 1; /* Take remaining space */

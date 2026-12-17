@@ -223,13 +223,17 @@
                         <div class="quest-card-front">
                             <div class="quest-image">
                                 <img src="verdict desk.png" width="380" height="200" alt="Verdict Desk">
-                                <div class="quest-difficulty a-rank">Coming Soon</div>
+                                <div class="quest-difficulty a-rank">A-Rank</div>
                             </div>
                             <div class="quest-info">
-                                <h3>New Project</h3>
-                                <p>Currently working on my next big project. Details coming soon!</p>
+                                <h3>Verdict Desk</h3>
+                                <p>Check rights for flights, trains, buses, cabs/metro, and hotels. Get plain-English
+                                    next steps, an evidence checklist, and a ready-to-use claim letter.</p>
                                 <div class="quest-rewards">
-                                    <span>In Development</span>
+                                    <span>JavaScript</span>
+                                    <span>HTML/CSS</span>
+                                    <span>Supabase</span>
+                                    <span>Optional Gemini API</span>
                                 </div>
                                 <a href="#" class="quest-button flip-button">View Quest Details</a>
                             </div>
@@ -237,22 +241,34 @@
 
                         
                         <div class="quest-card-back">
-                            <h3 class="quest-title">Project Under Development</h3>
+                            <h3 class="quest-title">Verdict Desk</h3>
                             <div class="quest-description">
-                                <p>This exciting new project is currently in development. I'm working hard to create
-                                    something innovative and useful.</p>
-
-                                <p>Check back soon for updates on this project. I'll be sharing more details about the
-                                    features, technologies, and goals as development progresses.</p>
-
-                                <p>Feel free to contact me if you're interested in collaborating or want to know more
-                                    about what I'm building.</p>
+                                <p>Verdict Desk is a travel-rights workspace for disrupted journeys across flights,
+                                    trains, buses, cabs/metro, and hotel stays. It explains relevant rights in plain
+                                    English and provides source or rule references.</p>
+                                <p>Travelers get practical next steps for issues such as delays, cancellations,
+                                    refunds, baggage, fares, and hotel-room problems, plus an evidence checklist to
+                                    help prepare a claim.</p>
+                                <ul>
+                                    <li>Generate claim letters to copy or export as PDF</li>
+                                    <li>Browse searchable rights guidance or try realistic demo journeys</li>
+                                    <li>Save cases locally as a guest or remotely when signed in</li>
+                                    <li>Use offline-first caching and an assistant with a rule-based fallback</li>
+                                </ul>
+                                <p>The optional Gemini integration can power assistant responses. This is an
+                                    informational tool; users should confirm outcomes with the relevant provider.</p>
                             </div>
 
                             <div class="quest-technologies">
-                                <h4>Planned Technologies:</h4>
-                                <p>To be announced</p>
+                                <h4>Technologies Used:</h4>
+                                <p>JavaScript, HTML, CSS, Supabase authentication and storage, optional Gemini API,
+                                    and service-worker caching</p>
                             </div>
+
+                            <a href="https://github.com/Kartik-spec02/verdict-desk" class="quest-github-link"
+                                target="_blank" rel="noopener noreferrer">
+                                <i class="fab fa-github"></i> View on GitHub
+                            </a>
 
                             <button class="flip-back-button">Return</button>
                         </div>
@@ -265,14 +281,17 @@
                         <!-- Front of card -->
                         <div class="quest-card-front">
                             <div class="quest-image">
-                                <img src="Coming.jpg" width="380" height="200" alt="Coming Soon">
+                                <img src="devarena-coming.png" width="380" height="200" alt="DevArena coding battleground">
                                 <div class="quest-difficulty b-rank">Coming Soon</div>
                             </div>
                             <div class="quest-info">
-                                <h3>New Project</h3>
-                                <p>Another exciting project is in the works. Stay tuned!</p>
+                                <h3>DevArena</h3>
+                                <p>Challenge other developers to live coding duels, solve problems in a browser-based
+                                    editor, and climb the leaderboard.</p>
                                 <div class="quest-rewards">
-                                    <span>In Development</span>
+                                    <span>React</span>
+                                    <span>TypeScript</span>
+                                    <span>Socket.io</span>
                                 </div>
                                 <a href="#" class="quest-button flip-button">View Quest Details</a>
                             </div>
@@ -280,19 +299,30 @@
 
                        
                         <div class="quest-card-back">
-                            <h3 class="quest-title">Future Project</h3>
+                            <h3 class="quest-title">DevArena</h3>
                             <div class="quest-description">
-                                <p>This project is still in the planning stages. I have some exciting ideas that I'm
-                                    looking forward to implementing soon.</p>
-
-                                <p>As development begins, I'll update this section with more information about the
-                                    project scope, features, and technologies used.</p>
+                                <p>DevArena is a multiplayer coding battleground for head-to-head programming
+                                    contests. Players compete in live rooms using an in-browser Monaco editor, then
+                                    track their progress on leaderboards.</p>
+                                <ul>
+                                    <li>AI can generate challenges based on player ELO and selected difficulty</li>
+                                    <li>At battle end, AI can compare submissions and provide winner analysis and
+                                        individual feedback</li>
+                                    <li>When AI is unavailable, the app falls back to its problem library and
+                                        deterministic scoring</li>
+                                    <li>Optional Judge0 integration supports code execution with a resilient fallback</li>
+                                </ul>
+                                <p>This portfolio tile is marked Coming Soon while the project continues to evolve.</p>
                             </div>
 
                             <div class="quest-technologies">
-                                <h4>Planned Technologies:</h4>
-                                <p>To be determined</p>
+                                <h4>Technologies Used:</h4>
+                                <p>React, Vite, TypeScript, Monaco Editor, Express, Socket.io, JWT, optional Judge0</p>
                             </div>
+
+                            <button type="button" class="quest-github-link devarena-coming-soon-trigger">
+                                <i class="fab fa-github"></i> View on GitHub
+                            </button>
 
                             <button class="flip-back-button">Return</button>
                         </div>
@@ -301,6 +331,14 @@
             </div>
         </div>
     </section>
+
+    <dialog id="devArenaComingSoonDialog" class="coming-soon-dialog"
+        aria-labelledby="devArenaComingSoonTitle" aria-describedby="devArenaComingSoonDescription">
+        <h2 id="devArenaComingSoonTitle">DevArena is Coming Soon!</h2>
+        <p id="devArenaComingSoonDescription">A multiplayer coding battleground is in the works, featuring live
+            1v1 coding duels, AI-assisted challenges, and leaderboards. Check back soon for its launch.</p>
+        <button type="button" class="coming-soon-dialog-close">Got it</button>
+    </dialog>
 
     
     <section id="backstory" class="backstory-section">
