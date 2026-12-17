@@ -451,13 +451,6 @@
                     
                     <input type="hidden" name="_captcha" value="false">
 
-                    
-                    <input type="hidden" name="_next" value="https://portfolio-kart.netlify.app/thanks.html">
-
-                    
-                    <input type="hidden" name="_format" value="json">
-
-                    
                     <input type="hidden" name="_subject" value="New Shadow Developer Quest Request!">
 
                     <div class="form-group">
@@ -474,30 +467,6 @@
                     </div>
                     <button type="submit" class="submit-button">Send Message</button>
                 </form>
-
-                <script>
-                    document.getElementById('contactForm').addEventListener('submit', function (e) {
-                        e.preventDefault();
-                        const form = this;
-
-                        
-                        fetch(form.action, {
-                            method: form.method,
-                            body: new FormData(form),
-                            headers: {
-                                'Accept': 'application/json'
-                            }
-                        })
-                            .then(() => {
-                                e
-                                window.location.href = 'thanks.html';
-                            })
-                            .catch(() => {
-                                
-                                window.location.href = 'thanks.html';
-                            });
-                    });
-                </script>
             </div>
         </div>
     </section>

@@ -91,22 +91,6 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 
-  const contactForm = document.querySelector(".contact-form");
-
-  if (contactForm) {
-    contactForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const formData = new FormData(this);
-      const name = formData.get("name");
-      const email = formData.get("email");
-      const subject = formData.get("subject");
-      const message = formData.get("message");
-
-      this.reset();
-    });
-  }
-
   const profileImage = document.querySelector(".profile-image");
 
   if (profileImage) {
