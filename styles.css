@@ -20,11 +20,12 @@
 }
 
 body {
-    font-family: 'Rajdhani', sans-serif;
-    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
     background-color: var(--dark-color);
     color: var(--light-color);
-    line-height: 1.6;
+    line-height: 1.7;
+    letter-spacing: 0.01em;
     overflow-x: hidden;
 }
 
@@ -36,8 +37,9 @@ body {
 }
 
 h1, h2, h3, h4, h5, h6 {
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 1px;
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.045em;
 }
 
 /* Header Styles */
@@ -48,8 +50,8 @@ h1, h2, h3, h4, h5, h6 {
     top: 0;
     z-index: 1000;
     padding: 18px 0; /* Increased from 15px 0 */
-    border-bottom: 1px solid rgba(var(--secondary-rgb), 0.2);
-    box-shadow: 0 1px 14px rgba(var(--primary-rgb), 0.08);
+    border-bottom: 1px solid rgba(var(--secondary-rgb), 0.25);
+    box-shadow: 0 1px 16px rgba(var(--primary-rgb), 0.14);
     backdrop-filter: blur(14px);
 }
 
@@ -64,7 +66,7 @@ h1, h2, h3, h4, h5, h6 {
     display: flex;
     align-items: center;
     border-left: 2px solid var(--primary-color);
-    box-shadow: -3px 0 10px rgba(var(--secondary-rgb), 0.12);
+    box-shadow: -3px 0 10px rgba(var(--secondary-rgb), 0.18);
     padding-left: 14px;
 }
 
@@ -91,14 +93,15 @@ h1, h2, h3, h4, h5, h6 {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #88e0b0;
+    background: var(--secondary-color);
+    box-shadow: 0 0 7px rgba(var(--secondary-rgb), 0.26);
 }
 
 .logo span.glow {
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Sora', sans-serif;
     font-size: 2rem; /* Increased from 1.8rem */
     color: var(--light-color);
-    letter-spacing: 1px;
+    letter-spacing: 0.035em;
     text-shadow: none;
     line-height: 1;
 }
@@ -108,7 +111,7 @@ h1, h2, h3, h4, h5, h6 {
     color: rgba(226, 218, 255, 0.84);
     font-size: 0.75rem;
     font-weight: 700;
-    letter-spacing: 1.2px;
+    letter-spacing: 0.045em;
     line-height: 1.2;
 }
 
@@ -201,7 +204,8 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .light-theme .logo-status-dot {
-    background: #597562;
+    background: var(--secondary-color);
+    box-shadow: 0 0 6px rgba(var(--secondary-rgb), 0.2);
 }
 
 .light-theme .logo .rank-divider {
@@ -232,7 +236,7 @@ h1, h2, h3, h4, h5, h6 {
 
 .light-theme .skill-card:hover,
 .light-theme .quest-card:hover {
-    box-shadow: 0 8px 20px rgba(75, 57, 109, 0.1);
+    box-shadow: 0 8px 20px rgba(75, 57, 109, 0.1), 0 0 12px rgba(75, 57, 109, 0.08);
 }
 
 .light-theme .skill-level span {
@@ -444,7 +448,7 @@ h1, h2, h3, h4, h5, h6 {
     isolation: isolate;
     padding: 150px 0 100px;
     background:
-        radial-gradient(ellipse at 74% 26%, rgba(var(--primary-rgb), 0.12), transparent 38%),
+        radial-gradient(ellipse at 74% 26%, rgba(var(--primary-rgb), 0.2), transparent 42%),
         linear-gradient(180deg, #0d0d17 0%, var(--dark-color) 80%);
     min-height: 100vh;
     display: flex;
@@ -513,7 +517,8 @@ h1, h2, h3, h4, h5, h6 {
     font-size: clamp(3rem, 5vw, 4.35rem);
     margin-bottom: 4px;
     color: var(--light-color);
-    line-height: 0.98;
+    line-height: 1.12;
+    letter-spacing: 0.035em;
 }
 
 .profile-info h2 {
@@ -525,7 +530,8 @@ h1, h2, h3, h4, h5, h6 {
     border-left: 2px solid var(--secondary-color);
     font-size: 1.35rem;
     color: var(--secondary-color);
-    letter-spacing: 1.5px;
+    letter-spacing: 0.045em;
+    line-height: 1.4;
 }
 
 .profile-intro {
@@ -533,7 +539,7 @@ h1, h2, h3, h4, h5, h6 {
     margin-top: 0;
     color: var(--light-color);
     font-size: 1.12rem;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 .profile-details {
@@ -552,6 +558,7 @@ h1, h2, h3, h4, h5, h6 {
     border: 1px solid rgba(var(--secondary-rgb), 0.16);
     border-radius: 8px;
     background-color: rgba(var(--primary-rgb), 0.08);
+    box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.08);
     font-size: 0.95rem;
     line-height: 1.35;
 }
@@ -684,8 +691,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .skill-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 0 0 1px rgba(var(--secondary-rgb), 0.11), 0 16px 38px rgba(0, 0, 0, 0.18);
-    border-color: rgba(var(--secondary-rgb), 0.25);
+    box-shadow: 0 0 0 1px rgba(var(--secondary-rgb), 0.16), 0 0 16px rgba(var(--primary-rgb), 0.13), 0 16px 38px rgba(0, 0, 0, 0.18);
+    border-color: rgba(var(--secondary-rgb), 0.3);
 }
 
 .skill-icon {
@@ -791,8 +798,8 @@ h1, h2, h3, h4, h5, h6 {
 
 .quest-card:hover {
     transform: translateY(-6px);
-    box-shadow: 0 0 0 1px rgba(var(--secondary-rgb), 0.11), 0 16px 38px rgba(0, 0, 0, 0.18);
-    border-color: rgba(var(--secondary-rgb), 0.25);
+    box-shadow: 0 0 0 1px rgba(var(--secondary-rgb), 0.16), 0 0 16px rgba(var(--primary-rgb), 0.13), 0 16px 38px rgba(0, 0, 0, 0.18);
+    border-color: rgba(var(--secondary-rgb), 0.3);
 }
 /* Add this to your styles.css */
 .quest-card-front {
@@ -1044,7 +1051,7 @@ h1, h2, h3, h4, h5, h6 {
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 5px;
     color: white;
-    font-family: 'Rajdhani', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 1rem;
     transition: all 0.3s ease;
 }
@@ -1068,9 +1075,9 @@ h1, h2, h3, h4, h5, h6 {
     color: var(--light-color);
     border: 1px solid rgba(var(--secondary-rgb), 0.18);
     border-radius: 5px;
-    font-family: 'Bebas Neue', sans-serif;
+    font-family: 'Sora', sans-serif;
     font-size: 1.2rem;
-    letter-spacing: 1px;
+    letter-spacing: 0.06em;
     cursor: pointer;
     transition: all 0.3s ease;
 }
@@ -1386,7 +1393,7 @@ h1, h2, h3, h4, h5, h6 {
     text-align: center;
     cursor: pointer;
     border: none;
-    font-family: 'Rajdhani', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 1rem;
 }
 

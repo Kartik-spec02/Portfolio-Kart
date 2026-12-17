@@ -3,22 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Arise | Shadow Developer</title>
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@500;600;700&display=swap"
+    <title>Developers Association | Arise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
     <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%2308070d' stroke='%234a2d78' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='700' fill='%23f7f5ff'%3ESD%3C/text%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%230a0a0a' stroke='%237d12ff' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='serif' font-size='26' font-weight='700' fill='%23ffffff'%3ESD%3C/text%3E%3C/svg%3E">
     <style>
         :root {
-            --primary-color: #4a2d78;
-            --secondary-color: #9c80d2;
-            --primary-rgb: 74, 45, 120;
-            --secondary-rgb: 156, 128, 210;
-            --dark-color: #08070d;
-            --light-color: #f7f5ff;
-            --heading-font: 'Bebas Neue', sans-serif;
-            --body-font: 'Rajdhani', sans-serif;
-            --text-glow: none;
+            --primary-color: #7d12ff;
+            --secondary-color: #b145ff;
+            --primary-rgb: 125, 18, 255;
+            --secondary-rgb: 177, 69, 255;
+            --dark-color: #0a0a0a;
+            --light-color: #ffffff;
+            --text-glow: 0 0 8px rgba(var(--primary-rgb), 0.75), 0 0 20px rgba(var(--secondary-rgb), 0.42);
         }
 
         * {
@@ -28,166 +26,99 @@
         }
 
         body {
-            font-family: var(--body-font);
-            font-weight: 600;
-            background-color: var(--dark-color);
-            color: var(--light-color);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
             overflow-x: hidden;
             position: relative;
+            background: var(--dark-color);
+            color: var(--light-color);
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            line-height: 1.7;
         }
 
         .navbar {
             position: relative;
+            z-index: 2;
             width: 100%;
-            padding: 1.15rem 0 1rem;
-            background: rgba(8, 7, 13, 0.92);
-            border-bottom: 1px solid rgba(var(--secondary-rgb), 0.18);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.28), 0 1px 12px rgba(var(--primary-rgb), 0.08);
-            z-index: 100;
+            padding: 1.25rem 1rem 1.1rem;
+            background: rgba(10, 10, 10, 0.92);
+            border-bottom: 1px solid rgba(var(--secondary-rgb), 0.42);
+            box-shadow: 0 2px 14px rgba(var(--primary-rgb), 0.2);
             text-align: center;
-            backdrop-filter: blur(14px);
         }
 
         .navbar-title {
-            font-family: var(--heading-font);
-            font-size: 1.75rem;
-            font-weight: normal;
-            letter-spacing: 4px;
             color: var(--light-color);
-            text-shadow: none;
-            text-transform: uppercase;
-            line-height: 1;
-        }
-
-        .navbar-subtitle {
-            margin-top: 7px;
-            color: rgba(223, 218, 243, 0.62);
-            font-size: 0.75rem;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(1.1rem, 3vw, 1.8rem);
             font-weight: 700;
-            letter-spacing: 2px;
+            letter-spacing: 0.12em;
+            line-height: 1.35;
+            text-shadow: var(--text-glow);
             text-transform: uppercase;
         }
 
         .main-content {
+            position: relative;
+            z-index: 1;
             flex: 1;
             display: flex;
-            justify-content: center;
             align-items: center;
-            padding: 48px 0;
+            justify-content: center;
+            min-height: 70vh;
+            padding: 4rem 1.25rem 7rem;
         }
 
         .welcome-container {
-            position: relative;
-            width: min(820px, calc(100% - 36px));
+            width: min(900px, 100%);
+            padding: 2rem;
             text-align: center;
-            z-index: 2;
-            padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.25rem, 6vw, 5rem);
-            border: 1px solid rgba(var(--secondary-rgb), 0.18);
-            border-radius: 18px;
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
-            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42), 0 0 24px rgba(var(--primary-rgb), 0.07), inset 0 1px rgba(255, 255, 255, 0.06);
-            backdrop-filter: blur(14px);
-        }
-
-        .welcome-container::before,
-        .welcome-container::after {
-            content: '';
-            position: absolute;
-            width: 46px;
-            height: 46px;
-            pointer-events: none;
-        }
-
-        .welcome-container::before {
-            top: 12px;
-            left: 12px;
-            border-top: 1px solid var(--secondary-color);
-            border-left: 1px solid var(--secondary-color);
-        }
-
-        .welcome-container::after {
-            right: 12px;
-            bottom: 12px;
-            border-right: 1px solid var(--secondary-color);
-            border-bottom: 1px solid var(--secondary-color);
-        }
-
-        .system-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            margin-bottom: 24px;
-            padding: 7px 12px;
-            border: 1px solid rgba(var(--secondary-rgb), 0.17);
-            border-radius: 999px;
-            background: rgba(var(--primary-rgb), 0.08);
-            color: #d7cefa;
-            font-size: 0.76rem;
-            font-weight: 700;
-            letter-spacing: 1.8px;
-            text-transform: uppercase;
-        }
-
-        .system-status-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #88e0b0;
         }
 
         .question {
-            font-family: var(--heading-font);
-            font-size: clamp(2.6rem, 6vw, 4.5rem);
-            margin-bottom: 16px;
+            margin-bottom: 2rem;
+            color: var(--light-color);
+            font-family: 'Cinzel Decorative', serif;
+            font-size: clamp(2.2rem, 5.3vw, 4.3rem);
+            font-weight: 700;
+            letter-spacing: 0.045em;
+            line-height: 1.35;
             text-shadow: var(--text-glow);
-            letter-spacing: 2px;
-            line-height: 1.08;
-        }
-
-        .question span {
-            color: var(--secondary-color);
-        }
-
-        .entry-description {
-            max-width: 500px;
-            margin: 0 auto 34px;
-            color: rgba(230, 226, 242, 0.72);
-            font-size: 1.1rem;
-            line-height: 1.6;
         }
 
         .arise-button {
-            font-family: var(--heading-font);
-            padding: 1.05rem 2.5rem;
-            font-size: 1.9rem;
-            background: linear-gradient(135deg, #4a2d78, #342052);
-            color: var(--light-color);
-            border: 1px solid rgba(var(--secondary-rgb), 0.42);
-            border-radius: 7px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            letter-spacing: 3px;
             position: relative;
-            overflow: hidden;
+            padding: 1rem 2.5rem;
+            border: 2px solid var(--primary-color);
+            border-radius: 4px;
+            background: rgba(var(--primary-rgb), 0.08);
+            box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.38), inset 0 0 8px rgba(var(--primary-rgb), 0.18);
+            color: var(--light-color);
+            cursor: pointer;
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-shadow: 0 0 8px rgba(var(--secondary-rgb), 0.32);
             text-transform: uppercase;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28), 0 0 12px rgba(var(--primary-rgb), 0.09), inset 0 1px rgba(255, 255, 255, 0.12);
+            transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
         }
 
         .arise-button::after {
             content: '→';
-            margin-left: 14px;
-            font-family: var(--body-font);
-            font-size: 1.3rem;
-            transition: transform 0.3s ease;
+            display: inline-block;
+            margin-left: 0.8rem;
+            color: var(--secondary-color);
+            font-family: 'Inter', sans-serif;
+            transition: transform 0.25s ease;
         }
 
         .arise-button:hover {
-            background: linear-gradient(135deg, #5b3a91, #3f2868);
-            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32), 0 0 14px rgba(var(--secondary-rgb), 0.12), inset 0 1px rgba(255, 255, 255, 0.16);
             transform: translateY(-2px);
+            background: rgba(var(--primary-rgb), 0.2);
+            box-shadow: 0 0 16px rgba(var(--primary-rgb), 0.46), inset 0 0 10px rgba(var(--primary-rgb), 0.24);
         }
 
         .arise-button:hover::after {
@@ -195,175 +126,79 @@
         }
 
         .arise-button:focus-visible {
-            outline: 3px solid var(--secondary-color);
+            outline: 2px solid var(--secondary-color);
             outline-offset: 4px;
         }
 
         .background-effects {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
+            position: fixed;
+            inset: 0;
+            z-index: 0;
             overflow: hidden;
-        }
-
-        .smoke-container {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
+            pointer-events: none;
         }
 
         .smoke {
             position: absolute;
-            width: 100%;
-            height: 100%;
-            background: radial-gradient(ellipse at center,
-                      rgba(var(--primary-rgb), 0.1) 0%,
-                      rgba(0, 0, 0, 0) 70%);
-            opacity: 0.58;
+            inset: -15%;
+            background: radial-gradient(ellipse at center, rgba(var(--primary-rgb), 0.16) 0%, transparent 68%);
             animation: smoke-drift 60s infinite linear;
+            opacity: 0.45;
         }
 
         .smoke:nth-child(2) {
-            animation-delay: 15s;
+            animation-delay: -20s;
             transform: scale(1.2);
         }
 
         .smoke:nth-child(3) {
-            animation-delay: 30s;
+            animation-delay: -40s;
             transform: scale(0.8);
         }
 
+        .footer-smoke {
+            position: absolute;
+            right: -15%;
+            bottom: -180px;
+            left: -15%;
+            height: 320px;
+            background: radial-gradient(ellipse at bottom, rgba(var(--secondary-rgb), 0.2), transparent 68%);
+            filter: blur(24px);
+            animation: smoke-rise 15s infinite alternate ease-in-out;
+        }
+
         @keyframes smoke-drift {
-            0% {
-                transform: translate(0, 0) scale(1);
-                opacity: 0.5;
-            }
-            25% {
-                transform: translate(-5%, -5%) scale(1.1);
-                opacity: 0.7;
-            }
-            50% {
-                transform: translate(5%, 5%) scale(0.9);
-                opacity: 0.5;
-            }
-            75% {
-                transform: translate(5%, -5%) scale(1.05);
-                opacity: 0.6;
-            }
-            100% {
-                transform: translate(0, 0) scale(1);
-                opacity: 0.5;
-            }
+            0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.34; }
+            50% { transform: translate(2%, -2%) scale(1.08); opacity: 0.48; }
         }
 
-        .footer {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 150px;
-            overflow: hidden;
-            z-index: 1;
-            pointer-events: none;
-        }
-        
-        .grey-smoke {
-            position: absolute;
-            bottom: -100px;
-            width: 200%;
-            height: 250px;
-            background: transparent;
-        }
-        
-        .grey-smoke::before {
-            content: '';
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(0deg, rgba(91, 73, 145, 0.3) 0%, rgba(80, 80, 100, 0.12) 40%, transparent 100%);
-            filter: blur(28px);
-            animation: smoke-rise 15s infinite alternate;
-        }
-        
-        .grey-smoke:nth-child(1) {
-            left: -50%;
-            animation-delay: 0s;
-        }
-        
-        .grey-smoke:nth-child(2) {
-            left: 0%;
-            animation-delay: 5s;
-        }
-        
-        .grey-smoke:nth-child(3) {
-            left: 50%;
-            animation-delay: 10s;
-        }
-        
         @keyframes smoke-rise {
-            0% {
-                transform: translateY(10px) scaleX(1.1);
-                opacity: 0.5;
-            }
-            50% {
-                transform: translateY(-15px) scaleX(0.9);
-                opacity: 0.7;
-            }
-            100% {
-                transform: translateY(-30px) scaleX(1.2);
-                opacity: 0.5;
-            }
+            from { transform: translateY(12px) scaleX(0.95); opacity: 0.25; }
+            to { transform: translateY(-22px) scaleX(1.08); opacity: 0.42; }
         }
 
-        @media (max-width: 768px) {
-            .navbar-title {
-                font-size: 1.5rem;
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 1rem 0.75rem;
             }
 
-            .navbar-subtitle {
-                font-size: 0.64rem;
-                letter-spacing: 1.3px;
+            .main-content {
+                min-height: 68vh;
+                padding: 3rem 1rem 6rem;
             }
-            
+
+            .welcome-container {
+                padding: 1rem 0;
+            }
+
             .question {
-                font-size: 2.5rem;
-                margin-bottom: 14px;
-            }
-            
-            .arise-button {
-                padding: 0.9rem 1.8rem;
-                font-size: 1.55rem;
+                font-size: clamp(1.7rem, 8vw, 2.5rem);
+                line-height: 1.45;
             }
 
-            .entry-description {
+            .arise-button {
+                padding: 0.85rem 1.8rem;
                 font-size: 1rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .navbar-title {
-                font-size: 1.2rem;
-            }
-
-            .navbar-subtitle {
-                font-size: 0.55rem;
-                letter-spacing: 0.9px;
-            }
-            
-            .question {
-                font-size: 2rem;
-                margin-bottom: 12px;
-            }
-            
-            .arise-button {
-                padding: 0.75rem 1.35rem;
-                font-size: 1.35rem;
             }
         }
 
@@ -380,39 +215,26 @@
     </style>
 </head>
 <body>
-    <nav class="navbar">
-        <div class="navbar-title">Shadow Developer</div>
-        <div class="navbar-subtitle">Hunter System <span>//</span> Cybersecurity • AI/ML</div>
-    </nav>
+    <header class="navbar">
+        <div class="navbar-title">Developers Association</div>
+    </header>
 
-    <div class="main-content">
-        <div class="background-effects">
-            <div class="smoke-container">
-                <div class="smoke"></div>
-                <div class="smoke"></div>
-                <div class="smoke"></div>
-            </div>
-            
-            <div class="moving-shadows">
-                <div class="shadow"></div>
-                <div class="shadow"></div>
-                <div class="shadow"></div>
-                <div class="shadow"></div>
-            </div>
+    <main class="main-content">
+        <div class="background-effects" aria-hidden="true">
+            <div class="smoke"></div>
+            <div class="smoke"></div>
+            <div class="smoke"></div>
+            <div class="footer-smoke"></div>
         </div>
-        
-        <div class="welcome-container">
-            <div class="system-status"><span class="system-status-dot" aria-hidden="true"></span> System access online</div>
-            <p class="question">Do you wish to arise<br><span>the Shadow Developer?</span></p>
-            <p class="entry-description">Enter my hunter system to explore cybersecurity, AI/ML, and resilient software projects.</p>
-            <button class="arise-button" id="ariseButton">ARISE</button>
-        </div>
-    </div>
+
+        <section class="welcome-container" aria-labelledby="welcome-title">
+            <h1 class="question" id="welcome-title">Enter the Developer's Inventory</h1>
+            <button class="arise-button" id="ariseButton" type="button">Arise</button>
+        </section>
+    </main>
 
     <script>
-        document.getElementById('ariseButton').addEventListener('click', function() {
-            this.style.transform = 'scale(0.95)';
-
+        document.getElementById('ariseButton').addEventListener('click', function () {
             sessionStorage.setItem('visitedWelcome', 'true');
             window.location.href = 'main.html';
         });
