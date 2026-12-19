@@ -1,222 +1,371 @@
-const themeToggle = document.getElementById("theme-toggle");
-const body = document.body;
+document.addEventListener("DOMContentLoaded", () => {
+    const body = document.body;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isTouchDevice = "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
-const currentTheme =
-  localStorage.getItem("theme") ||
-  (window.matchMedia("(prefers-color-scheme: light)").matches
-    ? "light"
-    : "dark");
+    /* =========================
+       1. THEME TOGGLE
+    ========================= */
+    const themeToggle = document.getElementById("theme-toggle");
+    const savedTheme =
+        localStorage.getItem("theme") ||
+        (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
 
-if (currentTheme === "light") {
-  body.classList.add("light-theme");
-  themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-} else {
-  themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-}
-
-function toggleTheme(e) {
-  if (e.type === "touchstart") {
-    e.preventDefault();
-  }
-
-  body.classList.toggle("light-theme");
-  const theme = body.classList.contains("light-theme") ? "light" : "dark";
-  localStorage.setItem("theme", theme);
-
-  themeToggle.innerHTML =
-    theme === "light"
-      ? '<i class="fas fa-sun"></i>'
-      : '<i class="fas fa-moon"></i>';
-
-  themeToggle.style.transform = "scale(1.1)";
-  setTimeout(() => {
-    themeToggle.style.transform = "scale(1)";
-  }, 200);
-}
-
-themeToggle.addEventListener("click", toggleTheme);
-themeToggle.addEventListener("touchstart", toggleTheme, { passive: false }); // Changed to passive: false
-
-themeToggle.addEventListener("click", toggleTheme);
-themeToggle.addEventListener("touchstart", toggleTheme, { passive: true });
-
-document.addEventListener("DOMContentLoaded", function () {
-  const mobileMenu = document.querySelector(".mobile-menu");
-  const hunterNav = document.querySelector(".hunter-nav");
-
-  mobileMenu.addEventListener("click", function () {
-    this.classList.toggle("active");
-    hunterNav.classList.toggle("active");
-  });
-
-  let lastScroll = 0;
-  const header = document.querySelector(".hunter-header");
-  const headerHeight = header.offsetHeight;
-
-  window.addEventListener("scroll", function () {
-    const currentScroll = window.pageYOffset;
-
-    if (currentScroll <= 0) {
-      header.classList.remove("hide");
-      return;
+    function applyTheme(theme) {
+        body.classList.toggle("light-theme", theme === "light");
+        if (themeToggle) {
+            themeToggle.innerHTML =
+                theme === "light"
+                    ? '<i class="fas fa-sun" aria-hidden="true"></i>'
+                    : '<i class="fas fa-moon" aria-hidden="true"></i>';
+        }
     }
 
-    if (currentScroll > lastScroll && !header.classList.contains("hide")) {
-      header.classList.add("hide");
-    } else if (
-      currentScroll < lastScroll &&
-      header.classList.contains("hide")
-    ) {
-      header.classList.remove("hide");
+    applyTheme(savedTheme);
+
+    if (themeToggle) {
+        themeToggle.addEventListener("click", () => {
+            const nextTheme = body.classList.contains("light-theme") ? "dark" : "light";
+            localStorage.setItem("theme", nextTheme);
+            applyTheme(nextTheme);
+        });
     }
 
-    lastScroll = currentScroll;
-  });
+    /* =========================
+       2. AMBIENT AUDIO CONTROLLER
+    ========================= */
+    const bgMusic = document.getElementById("bgMusic");
+    const musicToggle = document.getElementById("music-toggle");
 
-  const navLinks = document.querySelectorAll(".nav-link");
-  navLinks.forEach((link) => {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-      const targetId = this.getAttribute("href");
-      const targetElement = document.querySelector(targetId);
-      window.scrollTo({
-        top: targetElement.offsetTop - 80,
-        behavior: "smooth",
-      });
+    if (bgMusic && musicToggle) {
+        bgMusic.volume = 0.45;
 
-      if (hunterNav.classList.contains("active")) {
-        mobileMenu.classList.remove("active");
-        hunterNav.classList.remove("active");
-      }
-    });
-  });
+        const syncMusicUI = () => {
+            const isPlaying = !bgMusic.paused && !bgMusic.muted;
+            musicToggle.classList.toggle("playing", isPlaying);
+            musicToggle.setAttribute("aria-pressed", String(isPlaying));
+        };
 
-  const profileImage = document.querySelector(".profile-image");
+        if (sessionStorage.getItem("visitedWelcome") === "true") {
+            bgMusic.play().then(syncMusicUI).catch(syncMusicUI);
+            sessionStorage.removeItem("visitedWelcome");
+        } else {
+            syncMusicUI();
+        }
 
-  if (profileImage) {
-    profileImage.addEventListener("mousemove", function (e) {
-      const x = e.offsetX;
-      const y = e.offsetY;
-      const width = this.offsetWidth;
-      const height = this.offsetHeight;
-
-      const moveX = (x - width / 2) / 20;
-      const moveY = (y - height / 2) / 20;
-
-      this.style.transform = `translate(${moveX}px, ${moveY}px)`;
-    });
-
-    profileImage.addEventListener("mouseleave", function () {
-      this.style.transform = "translate(0, 0)";
-    });
-  }
-
-  const skillCards = document.querySelectorAll(".skill-card");
-
-  skillCards.forEach((card) => {
-    card.addEventListener("mousemove", function (e) {
-      const x = e.offsetX;
-      const y = e.offsetY;
-      const width = this.offsetWidth;
-      const height = this.offsetHeight;
-
-      const moveX = (x - width / 2) / 10;
-      const moveY = (y - height / 2) / 10;
-
-      this.style.transform = `perspective(500px) rotateY(${moveX}deg) rotateX(${-moveY}deg)`;
-    });
-
-    card.addEventListener("mouseleave", function () {
-      this.style.transform = "perspective(500px) rotateY(0deg) rotateX(0deg)";
-    });
-  });
-
-  // Add scroll reveal animation
-  const sections = document.querySelectorAll("section");
-
-  function checkScroll() {
-    sections.forEach((section) => {
-      const sectionTop = section.getBoundingClientRect().top;
-      const windowHeight = window.innerHeight;
-
-      if (sectionTop < windowHeight - 100) {
-        section.style.opacity = "1";
-        section.style.transform = "translateY(0)";
-      }
-    });
-  }
-
-  sections.forEach((section) => {
-    section.style.opacity = "0";
-    section.style.transform = "translateY(50px)";
-    section.style.transition = "all 0.5s ease";
-  });
-
-  checkScroll();
-
-  window.addEventListener("scroll", checkScroll);
-
-  if ("ontouchstart" in window) {
-    skillCards.forEach((card) => {
-      card.style.transform = "none";
-    });
-
-    if (profileImage) {
-      profileImage.style.transform = "none";
+        musicToggle.addEventListener("click", () => {
+            if (bgMusic.paused) {
+                bgMusic.muted = false;
+                bgMusic.play().then(syncMusicUI).catch(() => {
+                    showToast("Audio blocked by browser");
+                });
+            } else {
+                bgMusic.muted = !bgMusic.muted;
+                syncMusicUI();
+            }
+        });
     }
-  }
 
-  const flipButtons = document.querySelectorAll(".flip-button");
-  const flipBackButtons = document.querySelectorAll(".flip-back-button");
+    /* =========================
+       3. SYSTEM TOAST & COPY
+    ========================= */
+    const toastEl = document.getElementById("systemToast");
+    let toastTimer = null;
 
-  flipButtons.forEach((button) => {
-    button.addEventListener("click", function (e) {
-      e.preventDefault();
-
-      const questCard = this.closest(".quest-card");
-      questCard.classList.add("flipped");
-    });
-  });
-
-  flipBackButtons.forEach((button) => {
-    button.addEventListener("click", function (e) {
-      const questCard = this.closest(".quest-card");
-      questCard.classList.remove("flipped");
-    });
-  });
-
-  const devArenaComingSoonDialog = document.getElementById(
-    "devArenaComingSoonDialog"
-  );
-  const devArenaComingSoonTrigger = document.querySelector(
-    ".devarena-coming-soon-trigger"
-  );
-  const devArenaComingSoonClose = devArenaComingSoonDialog.querySelector(
-    ".coming-soon-dialog-close"
-  );
-
-  devArenaComingSoonTrigger.addEventListener("click", () => {
-    devArenaComingSoonDialog.showModal();
-  });
-  devArenaComingSoonClose.addEventListener("click", () => {
-    devArenaComingSoonDialog.close();
-  });
-  devArenaComingSoonDialog.addEventListener("click", (event) => {
-    if (event.target === devArenaComingSoonDialog) {
-      devArenaComingSoonDialog.close();
+    function showToast(message) {
+        if (!toastEl) return;
+        toastEl.textContent = `[SYSTEM] ${message}`;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
     }
-  });
 
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") {
-      const flippedCards = document.querySelectorAll(".quest-card.flipped");
-      flippedCards.forEach((card) => {
-        card.classList.remove("flipped");
-      });
+    document.querySelectorAll(".copy-trigger").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+            const value = btn.dataset.copy;
+            try {
+                await navigator.clipboard.writeText(value);
+                showToast(`Copied: ${value}`);
+            } catch {
+                showToast(`Contact: ${value}`);
+            }
+        });
+    });
+
+    /* =========================
+       4. MOBILE NAV & HEADER SCROLL
+    ========================= */
+    const mobileMenu = document.getElementById("mobileMenu");
+    const hunterNav = document.getElementById("hunterNav");
+    const header = document.getElementById("hunterHeader");
+    const scrollProgress = document.getElementById("scrollProgress");
+    const navLinks = document.querySelectorAll(".nav-link");
+
+    if (mobileMenu && hunterNav) {
+        mobileMenu.addEventListener("click", () => {
+            const isOpen = hunterNav.classList.toggle("active");
+            mobileMenu.classList.toggle("active", isOpen);
+            mobileMenu.setAttribute("aria-expanded", String(isOpen));
+        });
     }
-  });
-});
 
-document.addEventListener("contextmenu", function (e) {
-  e.preventDefault();
+    navLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+            if (hunterNav && hunterNav.classList.contains("active")) {
+                hunterNav.classList.remove("active");
+                mobileMenu.classList.remove("active");
+                mobileMenu.setAttribute("aria-expanded", "false");
+            }
+        });
+    });
+
+    let lastScrollY = window.scrollY;
+
+    window.addEventListener(
+        "scroll",
+        () => {
+            const currentY = window.scrollY;
+
+            if (scrollProgress) {
+                const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = maxScroll > 0 ? (currentY / maxScroll) * 100 : 0;
+                scrollProgress.style.width = `${pct}%`;
+            }
+
+            if (header) {
+                header.classList.toggle("scrolled", currentY > 24);
+                const navOpen = hunterNav && hunterNav.classList.contains("active");
+
+                if (currentY <= 40 || navOpen) {
+                    header.classList.remove("hide");
+                } else if (currentY > lastScrollY && currentY > 120) {
+                    header.classList.add("hide");
+                } else if (currentY < lastScrollY) {
+                    header.classList.remove("hide");
+                }
+            }
+
+            lastScrollY = currentY;
+        },
+        { passive: true }
+    );
+
+    /* =========================
+       5. INTERSECTION OBSERVER (REVEALS & SCROLLSPY)
+    ========================= */
+    const revealEls = document.querySelectorAll(".reveal");
+    if (!reducedMotion && "IntersectionObserver" in window) {
+        const revealObserver = new IntersectionObserver(
+            (entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("in-view");
+                        obs.unobserve(entry.target);
+                    }
+                });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+    } else {
+        revealEls.forEach((el) => el.classList.add("in-view"));
+    }
+
+    const sections = document.querySelectorAll("main section[id]");
+    if ("IntersectionObserver" in window && sections.length) {
+        const spyObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute("id");
+                        navLinks.forEach((link) => {
+                            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+                        });
+                    }
+                });
+            },
+            { rootMargin: "-40% 0px -50% 0px" }
+        );
+        sections.forEach((sec) => spyObserver.observe(sec));
+    }
+
+    /* =========================
+       6. CURSOR SPOTLIGHT & MAGNETIC SKILL TILES
+    ========================= */
+    if (!isTouchDevice && !reducedMotion) {
+        document.querySelectorAll(".spotlight-card").forEach((card) => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+                card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+            });
+        });
+
+        // Divert & tilt System Skill tiles toward the mouse pointer
+        document.querySelectorAll(".tilt-card").forEach((card) => {
+            card.addEventListener("mousemove", (e) => {
+                const rect = card.getBoundingClientRect();
+                const normX = (e.clientX - rect.left) / rect.width - 0.5;
+                const normY = (e.clientY - rect.top) / rect.height - 0.5;
+
+                const pullX = normX * 20;
+                const pullY = normY * 20;
+                const tiltY = normX * 12;
+                const tiltX = -normY * 12;
+
+                card.style.transform = `perspective(900px) translate3d(${pullX}px, ${pullY}px, 0) rotateY(${tiltY}deg) rotateX(${tiltX}deg)`;
+            });
+
+            card.addEventListener("mouseleave", () => {
+                card.style.transform = "";
+            });
+        });
+
+        const profileImage = document.querySelector(".profile-image");
+        if (profileImage) {
+            profileImage.addEventListener("mousemove", (e) => {
+                const rect = profileImage.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width - 0.5) * 14;
+                const y = ((e.clientY - rect.top) / rect.height - 0.5) * 14;
+                profileImage.style.transform = `translate(${x}px, ${y}px)`;
+            });
+
+            profileImage.addEventListener("mouseleave", () => {
+                profileImage.style.transform = "";
+            });
+        }
+    }
+
+    /* =========================
+       7. QUEST CARD FLIP & MODALS
+    ========================= */
+    document.querySelectorAll(".flip-button").forEach((button) => {
+        button.addEventListener("click", (e) => {
+            e.preventDefault();
+            button.closest(".quest-card").classList.add("flipped");
+        });
+    });
+
+    document.querySelectorAll(".flip-back-button").forEach((button) => {
+        button.addEventListener("click", (e) => {
+            e.preventDefault();
+            button.closest(".quest-card").classList.remove("flipped");
+        });
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            document.querySelectorAll(".quest-card.flipped").forEach((card) => {
+                card.classList.remove("flipped");
+            });
+        }
+    });
+
+    const devArenaDialog = document.getElementById("devArenaComingSoonDialog");
+    const devArenaTrigger = document.querySelector(".devarena-coming-soon-trigger");
+    if (devArenaDialog && devArenaTrigger) {
+        const closeBtn = devArenaDialog.querySelector(".coming-soon-dialog-close");
+        devArenaTrigger.addEventListener("click", () => devArenaDialog.showModal());
+        closeBtn.addEventListener("click", () => devArenaDialog.close());
+        devArenaDialog.addEventListener("click", (e) => {
+            if (e.target === devArenaDialog) devArenaDialog.close();
+        });
+    }
+
+    /* =========================
+       8. CONTACT FORM POP-UP (AJAX)
+    ========================= */
+    const contactForm = document.getElementById("contactForm");
+    const questSentDialog = document.getElementById("questSentDialog");
+
+    if (contactForm && questSentDialog) {
+        const closeQuestDialog = questSentDialog.querySelector(".coming-soon-dialog-close");
+        const submitBtn = contactForm.querySelector(".submit-button");
+
+        closeQuestDialog.addEventListener("click", () => questSentDialog.close());
+        questSentDialog.addEventListener("click", (e) => {
+            if (e.target === questSentDialog) questSentDialog.close();
+        });
+
+        contactForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const originalBtnHTML = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Sending...</span><i class="fas fa-spinner fa-spin" aria-hidden="true"></i>';
+
+            try {
+                const ajaxUrl = contactForm.action.replace("formsubmit.co/", "formsubmit.co/ajax/");
+                const response = await fetch(ajaxUrl, {
+                    method: "POST",
+                    body: new FormData(contactForm),
+                    headers: { Accept: "application/json" }
+                });
+
+                if (response.ok) {
+                    contactForm.reset();
+                    questSentDialog.showModal();
+                } else {
+                    showToast("Transmission failed. Please try again.");
+                }
+            } catch {
+                showToast("Network error. Please try again.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHTML;
+            }
+        });
+    }
+
+    /* =========================
+       9. AMBIENT SHADOW PARTICLES
+    ========================= */
+    const canvas = document.getElementById("shadowCanvas");
+    if (canvas && !reducedMotion) {
+        const ctx = canvas.getContext("2d");
+        let w, h, animId;
+        const particles = [];
+
+        function resize() {
+            w = canvas.width = window.innerWidth;
+            h = canvas.height = window.innerHeight;
+        }
+
+        function spawn(randomY = false) {
+            return {
+                x: Math.random() * w,
+                y: randomY ? Math.random() * h : h + 20,
+                r: Math.random() * 1.6 + 0.5,
+                vy: Math.random() * 0.4 + 0.15,
+                vx: (Math.random() - 0.5) * 0.2,
+                a: Math.random() * 0.4 + 0.1
+            };
+        }
+
+        resize();
+        const count = Math.min(38, Math.floor(w / 36));
+        for (let i = 0; i < count; i++) particles.push(spawn(true));
+        window.addEventListener("resize", resize);
+
+        function render() {
+            ctx.clearRect(0, 0, w, h);
+            for (const p of particles) {
+                p.y -= p.vy;
+                p.x += p.vx;
+                if (p.y < -10) Object.assign(p, spawn(false));
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(182, 92, 255, ${p.a})`;
+                ctx.fill();
+            }
+            animId = requestAnimationFrame(render);
+        }
+
+        document.addEventListener("visibilitychange", () => {
+            if (document.hidden) cancelAnimationFrame(animId);
+            else render();
+        });
+
+        render();
+    }
 });

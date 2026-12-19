@@ -3,22 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shadow Developer | Arise</title>
+    <title>System Notification | Shadow Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
     <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%23000000' stroke='%237d12ff' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='serif' font-size='26' font-weight='700' fill='%23ffffff'%3ESD%3C/text%3E%3C/svg%3E">
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%23000000' stroke='%238a2be2' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='700' fill='%23ffffff'%3ESD%3C/text%3E%3C/svg%3E">
     <style>
         :root {
-            --primary-color: #7d12ff;
-            --secondary-color: #b145ff;
-            --primary-rgb: 125, 18, 255;
-            --secondary-rgb: 177, 69, 255;
-            --dark-color: #000000;
-            --light-color: #ffffff;
-            --text-glow: 0 0 8px rgba(var(--primary-rgb), 0.75), 0 0 20px rgba(var(--secondary-rgb), 0.42);
+            --purple-bar: #7c2ae8;
+            --purple-edge: #c87dff;
+            --purple-text: #b65cff;
+            --panel-bg: rgba(10, 8, 16, 0.9);
+            --text: #ffffff;
+            --text-soft: rgba(255, 255, 255, 0.86);
         }
 
         * {
@@ -30,148 +28,288 @@
         body {
             min-height: 100vh;
             display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-            position: relative;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
             background: #000000;
-            color: var(--light-color);
-            font-family: 'Open Sans', sans-serif;
-            font-weight: 400;
-            line-height: 1.7;
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            position: relative;
         }
 
-        .main-content {
+        /* Smoky black & dark-violet dungeon backdrop */
+        .backdrop {
+            position: fixed;
+            inset: -40px;
+            z-index: 0;
+            background:
+                radial-gradient(circle at 22% 28%, rgba(124, 42, 232, 0.2) 0%, transparent 42%),
+                radial-gradient(circle at 78% 35%, rgba(168, 100, 255, 0.14) 0%, transparent 38%),
+                radial-gradient(circle at 58% 80%, rgba(90, 28, 180, 0.18) 0%, transparent 45%),
+                #000000;
+            filter: blur(32px);
+            pointer-events: none;
+        }
+
+        /* Main System Window */
+        .system-window {
             position: relative;
-            z-index: 1;
-            flex: 1;
+            z-index: 2;
+            width: min(720px, 100%);
+            opacity: 0;
+            transform: scale(0.95) translateY(10px);
+            animation: windowOpen 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            transition: opacity 0.45s ease, transform 0.45s ease;
+        }
+
+        .system-window.entering {
+            opacity: 0;
+            transform: scale(1.04);
+        }
+
+        /* Top & Bottom Notched Purple Bars */
+        .frame-bar {
+            display: block;
+            width: 100%;
+            height: 22px;
+        }
+
+        .frame-bar.top {
+            margin-bottom: -1px;
+        }
+
+        .frame-bar.bottom {
+            margin-top: -1px;
+        }
+
+        /* Translucent Brushed-Metal Black Panel */
+        .window-body {
+            position: relative;
+            padding: clamp(28px, 5vw, 50px) clamp(20px, 5vw, 64px);
+            background:
+                repeating-linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.018) 0px,
+                    rgba(255, 255, 255, 0.018) 1px,
+                    transparent 1px,
+                    transparent 4px
+                ),
+                radial-gradient(circle at 25% 38%, rgba(138, 43, 226, 0.16), transparent 55%),
+                radial-gradient(circle at 75% 65%, rgba(0, 0, 0, 0.85), transparent 55%),
+                var(--panel-bg);
+            border-left: 1px solid rgba(200, 125, 255, 0.28);
+            border-right: 1px solid rgba(200, 125, 255, 0.28);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 28px 80px rgba(0, 0, 0, 0.85);
+        }
+
+        /* Double Hairline Inner Frame */
+        .inner-frame {
+            position: relative;
+            padding: clamp(32px, 5vw, 54px) clamp(20px, 4vw, 48px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .inner-frame::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            pointer-events: none;
+        }
+
+        /* Header: [ ! ] [ NOTIFICATION ] */
+        .notif-header {
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 75vh;
-            padding: 5rem 1.25rem 7rem;
+            gap: 10px;
+            margin-bottom: clamp(28px, 4.5vw, 44px);
         }
 
-        .welcome-container {
-            width: min(760px, 100%);
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            border: 1px solid rgba(255, 255, 255, 0.45);
             display: flex;
-            flex-direction: column;
             align-items: center;
-            gap: clamp(1.6rem, 3vw, 2.5rem);
-            padding: 2rem;
-            text-align: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
         }
 
-        .question {
-            max-width: 26ch;
-            color: var(--light-color);
-            font-family: 'Fraunces', serif;
-            font-size: clamp(1.8rem, 3.8vw, 2.8rem);
-            font-weight: 600;
-            letter-spacing: 0.015em;
-            line-height: 1.45;
-            text-shadow: var(--text-glow);
+        .excl-circle {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #ffffff;
+            box-shadow: 0 0 10px rgba(182, 92, 255, 0.55);
         }
 
-        .entry-description {
-            max-width: 58ch;
-            color: rgba(235, 231, 248, 0.82);
-            font-size: clamp(1rem, 1.6vw, 1.1rem);
-            line-height: 1.9;
-            letter-spacing: 0.01em;
+        .title-box {
+            height: 44px;
+            padding: 0 clamp(18px, 4vw, 34px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.03);
         }
 
-        .arise-button {
-            position: relative;
-            padding: 0.9rem 2.2rem;
-            border: 2px solid var(--primary-color);
-            border-radius: 4px;
-            background: rgba(var(--primary-rgb), 0.08);
-            box-shadow: 0 0 12px rgba(var(--primary-rgb), 0.38), inset 0 0 8px rgba(var(--primary-rgb), 0.18);
-            color: var(--light-color);
-            cursor: pointer;
-            font-family: 'Open Sans', sans-serif;
-            font-size: 1.05rem;
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-shadow: 0 0 8px rgba(var(--secondary-rgb), 0.32);
+        .title-box h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(1.35rem, 3vw, 1.85rem);
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            color: #ffffff;
+            text-shadow: 0 0 10px rgba(182, 92, 255, 0.45);
+            line-height: 1;
+        }
+
+        /* Notification Copy Block */
+        .notif-body {
+            width: fit-content;
+            max-width: 100%;
+            margin: 0 auto clamp(32px, 5vw, 46px);
+            text-align: left;
+            font-size: clamp(0.95rem, 1.8vw, 1.08rem);
+            line-height: 1.95;
+            color: var(--text-soft);
+        }
+
+        .notif-body strong {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        .purple-accent {
+            color: var(--purple-text);
+            font-weight: 700;
+        }
+
+        /* Single ARISE Action Button */
+        .notif-actions {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .arise-btn {
+            min-width: 150px;
+            padding: 10px 34px;
+            background: rgba(124, 42, 232, 0.18);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            letter-spacing: 0.24em;
             text-transform: uppercase;
-            transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+            cursor: pointer;
+            transition: background-color 0.22s ease, border-color 0.22s ease, transform 0.18s ease, box-shadow 0.22s ease;
         }
 
-        .arise-button::after {
-            content: '→';
-            display: inline-block;
-            margin-left: 0.8rem;
-            color: var(--secondary-color);
-            font-family: 'Open Sans', sans-serif;
-            transition: transform 0.25s ease;
-        }
-
-        .arise-button:hover {
+        .arise-btn:hover {
+            background: var(--purple-bar);
+            border-color: #ffffff;
+            box-shadow: 0 0 18px rgba(182, 92, 255, 0.45);
             transform: translateY(-2px);
-            background: rgba(var(--primary-rgb), 0.2);
-            box-shadow: 0 0 16px rgba(var(--primary-rgb), 0.46), inset 0 0 10px rgba(var(--primary-rgb), 0.24);
         }
 
-        .arise-button:hover::after {
-            transform: translateX(4px);
+        .arise-btn:active {
+            transform: translateY(0);
         }
 
-        .arise-button:focus-visible {
-            outline: 2px solid var(--secondary-color);
-            outline-offset: 4px;
+        .arise-btn:focus-visible {
+            outline: 2px solid var(--purple-edge);
+            outline-offset: 3px;
         }
 
-        @media (max-width: 600px) {
-            .main-content {
-                min-height: 70vh;
-                padding: 4rem 1rem 5rem;
+        @keyframes windowOpen {
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
             }
+        }
 
-            .welcome-container {
-                padding: 1rem 0;
+        @media (max-width: 520px) {
+            .window-body {
+                padding: 20px 14px;
             }
-
-            .question {
-                font-size: clamp(1.4rem, 6vw, 2rem);
-                line-height: 1.55;
-            }
-
-            .entry-description {
-                font-size: 0.98rem;
-            }
-
-            .arise-button {
-                padding: 0.75rem 1.6rem;
-                font-size: 0.9rem;
+            .inner-frame {
+                padding: 26px 16px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
+            *, *::before, *::after {
                 animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                scroll-behavior: auto !important;
                 transition-duration: 0.01ms !important;
+            }
+            .system-window {
+                opacity: 1;
+                transform: none;
             }
         }
     </style>
 </head>
 <body>
-    <main class="main-content">
-        <section class="welcome-container" aria-labelledby="welcome-title">
-            <h1 class="question" id="welcome-title">Every dungeon keeps its history in runes.</h1>
-            <p class="entry-description">These are mine: projects I build, lessons I learn, and ideas I explore across systems, cybersecurity, and AI/ML.</p>
-            <button class="arise-button" id="ariseButton" type="button">Arise</button>
-        </section>
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <main class="system-window" id="systemWindow" role="dialog" aria-labelledby="notifTitle">
+        <!-- Top Notched Purple Bar -->
+        <svg class="frame-bar top" viewBox="0 0 720 22" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 720,0 720,12 706,22 155,22 140,12 0,12" fill="#7c2ae8" stroke="#c87dff" stroke-width="1"/>
+        </svg>
+
+        <div class="window-body">
+            <div class="inner-frame">
+                <div class="notif-header">
+                    <div class="icon-box" aria-hidden="true">
+                        <span class="excl-circle">!</span>
+                    </div>
+                    <div class="title-box">
+                        <h1 id="notifTitle">NOTIFICATION</h1>
+                    </div>
+                </div>
+
+                <div class="notif-body">
+                    <p>Shadow Extraction is available on the <strong>Developer's Inventory</strong></p>
+                    <p>Systems, security archives, and quests lie dormant within</p>
+                    <p>Designate the <span class="purple-accent">awakening command</span> to enter</p>
+                    <p>Will you summon the shadows?</p>
+                </div>
+
+                <div class="notif-actions">
+                    <button type="button" class="arise-btn" id="ariseBtn">ARISE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Notched Purple Bar -->
+        <svg class="frame-bar bottom" viewBox="0 0 720 22" preserveAspectRatio="none" aria-hidden="true">
+            <polygon points="0,0 42,0 52,10 74,10 86,0 720,0 720,22 16,22 0,4" fill="#7c2ae8" stroke="#c87dff" stroke-width="1"/>
+        </svg>
     </main>
 
     <script>
-        document.getElementById('ariseButton').addEventListener('click', function () {
+        const systemWindow = document.getElementById('systemWindow');
+        const ariseBtn = document.getElementById('ariseBtn');
+
+        ariseBtn.addEventListener('click', () => {
             sessionStorage.setItem('visitedWelcome', 'true');
-            window.location.href = 'main.html';
+            systemWindow.classList.add('entering');
+            setTimeout(() => {
+                window.location.href = 'main.html';
+            }, 400);
         });
     </script>
 </body>

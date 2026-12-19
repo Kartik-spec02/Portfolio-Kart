@@ -11,21 +11,24 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
         rel="stylesheet">
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%2308070d' stroke='%237d12ff' stroke-width='3'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='sans-serif' font-size='26' font-weight='700' fill='%23f7f5ff'%3ESD%3C/text%3E%3C/svg%3E">
-    <audio id="bgMusic" loop>
-        <source src="SHADOWBORN.mp3" type="audio/mpeg">
-        Your browser does not support audio element.
-    </audio>
 </head>
 
 <body>
-    
-    <header class="hunter-header">
+    <canvas id="shadowCanvas" aria-hidden="true"></canvas>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="system-toast" id="systemToast" role="status" aria-live="polite"></div>
+
+    <audio id="bgMusic" loop>
+        <source src="shadowborn.mp3" type="audio/mpeg">
+    </audio>
+
+    <header class="hunter-header" id="hunterHeader">
         <div class="container">
-            <div class="logo">
+            <a href="#status" class="logo" aria-label="Shadow Developer Home">
                 <div class="logo-copy">
                     <span class="glow">SHADOW DEVELOPER</span>
                     <span class="rank">S-RANK HUNTER <span class="rank-divider">//</span> SYSTEMS CLASS</span>
@@ -35,449 +38,529 @@
                         <span><i class="fas fa-brain" aria-hidden="true"></i> AI/ML</span>
                     </div>
                 </div>
-            </div>
-            <nav class="hunter-nav">
+            </a>
+
+            <nav class="hunter-nav" id="hunterNav" aria-label="Primary navigation">
                 <ul>
-                    <li><a href="#status" class="nav-link">Status</a></li>
+                    <li><a href="#status" class="nav-link active">Status</a></li>
                     <li><a href="#skills" class="nav-link">Skills</a></li>
                     <li><a href="#quests" class="nav-link">Quests</a></li>
                     <li><a href="#backstory" class="nav-link">Backstory</a></li>
                     <li><a href="#contact" class="nav-link">Contact</a></li>
                 </ul>
-                <div class="theme-switcher">
-                    <button id="theme-toggle" aria-label="Toggle theme">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                </div>
             </nav>
-            <div class="mobile-menu">
-                <div class="bar"></div>
-                <div class="bar"></div>
-                <div class="bar"></div>
+
+            <div class="header-actions">
+                <button id="music-toggle" class="icon-btn" type="button" aria-label="Toggle background music" title="Toggle Ambient Audio">
+                    <span class="eq-bars" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <i class="fas fa-volume-mute music-mute-icon" aria-hidden="true"></i>
+                </button>
+                <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Switch Theme">
+                    <i class="fas fa-moon" aria-hidden="true"></i>
+                </button>
+                <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
             </div>
         </div>
     </header>
 
-    
-    <section id="status" class="status-screen">
-        <div class="container">
-            <div class="hunter-profile">
-                <div class="profile-image">
-                    <img src="monarch2-soft.jpg" width="330" height="400" alt="Shadow Developer portrait">
+    <main>
+        <section id="status" class="status-screen">
+            <div class="container">
+                <div class="hunter-profile">
+                    <div class="profile-visual reveal">
+                        <div class="profile-aura" aria-hidden="true"></div>
+                        <div class="profile-image" data-tilt="subtle">
+                            <img src="monarch2-soft.jpg" width="330" height="400" alt="Shadow Developer portrait">
+                        </div>
+                        <div class="profile-status-pill">
+                            <span class="status-dot"></span>
+                            <span>SYSTEM ONLINE // ACTIVE</span>
+                        </div>
+                    </div>
 
-                </div>
-                <div class="profile-info">
-                    <h1 class="glow-text">SHADOW DEVELOPER</h1>
-                    <h2>S-Rank Cybersecurity Hunter</h2>
-                    <p class="profile-intro">I am pursuing cybersecurity and studying AI/ML, backed by a strong
-                        systems foundation. My focus is building resilient technology: systems designed with
-                        security, reliability, and graceful failure handling in mind. Through study and practical
-                        projects, I am connecting what I learn across systems, security, and intelligent
-                        applications.</p>
-                    <div class="profile-details" aria-label="Education and location">
-                        <div class="profile-detail">
-                            <i class="fas fa-graduation-cap" aria-hidden="true"></i>
-                            <span><strong>Education</strong>CSE - AI/ML, Techno India University (2026-2030)</span>
+                    <div class="profile-info">
+                        <div class="hud-kicker reveal">
+                            <span class="hud-bracket">[</span> STATUS WINDOW <span class="hud-bracket">]</span>
                         </div>
-                        <div class="profile-detail">
-                            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
-                            <span><strong>Based in</strong>Kolkata, West Bengal</span>
-                        </div>
-                    </div>
-                    <div class="stats" aria-label="Hunter attributes">
-                        <div class="stat">
-                            <span class="stat-name">SYS (Systems)</span>
-                            <p class="stat-description">My systems foundation helps me understand how operating
-                                systems and components work together, troubleshoot methodically, and design for
-                                reliability.</p>
-                            <span class="stat-value">Core Attribute</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-name">SEC (Cybersecurity)</span>
-                            <p class="stat-description">My cybersecurity studies are building knowledge of
-                                defensive practices, threat awareness, Linux administration, and secure
-                                configuration.</p>
-                            <span class="stat-value">Active Quest</span>
-                        </div>
-                        <div class="stat">
-                            <span class="stat-name">AI (AI &amp; Machine Learning)</span>
-                            <p class="stat-description">I pair AI/ML studies with hands-on experiments and
-                                projects to explore practical, responsible uses of intelligent features.</p>
-                            <span class="stat-value">Learning Arc</span>
-                        </div>
-                    </div>
-                    <p class="system-message">"New quest acquired: Build systems that endure."</p>
-                </div>
-            </div>
-        </div>
-    </section>
+                        <h1 class="hero-title reveal">SHADOW DEVELOPER</h1>
+                        <h2 class="hero-subtitle reveal">S-Rank Cybersecurity Hunter</h2>
+                        <p class="profile-intro reveal">I am pursuing cybersecurity and studying AI/ML, backed by a strong
+                            systems foundation. My focus is building resilient technology: systems designed with
+                            security, reliability, and graceful failure handling in mind. Through study and practical
+                            projects, I am connecting what I learn across systems, security, and intelligent
+                            applications.</p>
 
-    
-    <section id="skills" class="skills-section">
-        <div class="container">
-            <h2 class="section-title glow-text">SYSTEM SKILLS</h2>
-            <div class="skills-grid">
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-server"></i>
-                    </div>
-                    <h3>Dagger Mastery</h3>
-                    <p>Systems are my core attribute. A strong foundation in operating systems and system behavior
-                        helps me investigate problems, understand how components interact, and troubleshoot
-                        methodically. I am especially interested in how dependable system design supports
-                        security.</p>
-                    <div class="skill-level">
-                        <span>Core Attribute</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-terminal"></i>
-                    </div>
-                    <h3>Shadow Extraction</h3>
-                    <p>My cybersecurity training arc includes defensive security fundamentals, Linux
-                        administration, access permissions, threat awareness, and secure configuration. I am
-                        building these skills through focused study and responsible hands-on practice.</p>
-                    <div class="skill-level">
-                        <span>Active Quest</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-network-wired"></i>
-                    </div>
-                    <h3>Dominator's Touch</h3>
-                    <p>My AI and machine learning studies combine core concepts with experiments and software
-                        projects. I am exploring how intelligent features can be useful, dependable, and
-                        responsibly integrated into real systems.</p>
-                    <div class="skill-level">
-                        <span>Learning Arc</span>
-                    </div>
-                </div>
-                <div class="skill-card">
-                    <div class="skill-icon">
-                        <i class="fas fa-shield-alt"></i>
-                    </div>
-                    <h3>Ruler's Authority</h3>
-                    <p>My build focus is resilient systems: software designed with sensible safeguards, predictable
-                        behavior, and graceful recovery when dependencies or components fail. I aim to consider
-                        security and failure modes from the start, not as afterthoughts.</p>
-                    <div class="skill-level">
-                        <span>Build Focus</span>
+                        <div class="profile-details reveal" aria-label="Education and location">
+                            <div class="profile-detail">
+                                <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                                <span><strong>Education</strong>CSE - AI/ML, Techno India University (2026-2030)</span>
+                            </div>
+                            <div class="profile-detail">
+                                <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+                                <span><strong>Based in</strong>Kolkata, West Bengal</span>
+                            </div>
+                        </div>
+
+                        <div class="stats" aria-label="Hunter attributes">
+                            <div class="stat spotlight-card reveal" style="--delay: 0.05s">
+                                <div class="stat-head">
+                                    <span class="stat-name">SYS</span>
+                                    <span class="stat-value">Core Attribute</span>
+                                </div>
+                                <span class="stat-sub">Systems</span>
+                                <p class="stat-description">My systems foundation helps me understand how operating
+                                    systems and components work together, troubleshoot methodically, and design for
+                                    reliability.</p>
+                            </div>
+                            <div class="stat spotlight-card reveal" style="--delay: 0.14s">
+                                <div class="stat-head">
+                                    <span class="stat-name">SEC</span>
+                                    <span class="stat-value">Active Quest</span>
+                                </div>
+                                <span class="stat-sub">Cybersecurity</span>
+                                <p class="stat-description">My cybersecurity studies are building knowledge of
+                                    defensive practices, threat awareness, Linux administration, and secure
+                                    configuration.</p>
+                            </div>
+                            <div class="stat spotlight-card reveal" style="--delay: 0.23s">
+                                <div class="stat-head">
+                                    <span class="stat-name">AI</span>
+                                    <span class="stat-value">Learning Arc</span>
+                                </div>
+                                <span class="stat-sub">AI &amp; Machine Learning</span>
+                                <p class="stat-description">I pair AI/ML studies with hands-on experiments and
+                                    projects to explore practical, responsible uses of intelligent features.</p>
+                            </div>
+                        </div>
+
+                        <p class="system-message reveal">
+                            <i class="fas fa-terminal" aria-hidden="true"></i>
+                            <span>"New quest acquired: Build systems that endure."</span>
+                        </p>
                     </div>
                 </div>
             </div>
-            <div class="training-arc">
-                <h3 class="glow-text">ACTIVE TRAINING ARC</h3>
-                <div class="training-grid">
-                    <div>
-                        <h4>Hunter's Fieldcraft</h4>
-                        <p>I am deepening my understanding of operating systems, Linux, and networking while
-                            practicing structured ways to investigate system behavior and troubleshoot problems.</p>
+        </section>
+
+        <section id="skills" class="skills-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-index">01 // ARSENAL</span>
+                    <h2 class="section-title">SYSTEM SKILLS</h2>
+                </div>
+
+                <div class="skills-grid">
+                    <article class="skill-card spotlight-card tilt-card reveal" style="--delay: 0.05s">
+                        <div class="skill-icon">
+                            <i class="fas fa-server" aria-hidden="true"></i>
+                        </div>
+                        <h3>Dagger Mastery</h3>
+                        <p>Systems are my core attribute. A strong foundation in operating systems and system behavior
+                            helps me investigate problems, understand how components interact, and troubleshoot
+                            methodically. I am especially interested in how dependable system design supports
+                            security.</p>
+                        <div class="skill-level">
+                            <span>Core Attribute</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card spotlight-card tilt-card reveal" style="--delay: 0.12s">
+                        <div class="skill-icon">
+                            <i class="fas fa-terminal" aria-hidden="true"></i>
+                        </div>
+                        <h3>Shadow Extraction</h3>
+                        <p>My cybersecurity training arc includes defensive security fundamentals, Linux
+                            administration, access permissions, threat awareness, and secure configuration. I am
+                            building these skills through focused study and responsible hands-on practice.</p>
+                        <div class="skill-level">
+                            <span>Active Quest</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card spotlight-card tilt-card reveal" style="--delay: 0.19s">
+                        <div class="skill-icon">
+                            <i class="fas fa-network-wired" aria-hidden="true"></i>
+                        </div>
+                        <h3>Dominator's Touch</h3>
+                        <p>My AI and machine learning studies combine core concepts with experiments and software
+                            projects. I am exploring how intelligent features can be useful, dependable, and
+                            responsibly integrated into real systems.</p>
+                        <div class="skill-level">
+                            <span>Learning Arc</span>
+                        </div>
+                    </article>
+
+                    <article class="skill-card spotlight-card tilt-card reveal" style="--delay: 0.26s">
+                        <div class="skill-icon">
+                            <i class="fas fa-shield-alt" aria-hidden="true"></i>
+                        </div>
+                        <h3>Ruler's Authority</h3>
+                        <p>My build focus is resilient systems: software designed with sensible safeguards, predictable
+                            behavior, and graceful recovery when dependencies or components fail. I aim to consider
+                            security and failure modes from the start, not as afterthoughts.</p>
+                        <div class="skill-level">
+                            <span>Build Focus</span>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="training-arc spotlight-card reveal">
+                    <div class="training-header">
+                        <span class="hud-mini-tag">PROGRESSION LOG</span>
+                        <h3>ACTIVE TRAINING ARC</h3>
                     </div>
-                    <div>
-                        <h4>Security Studies</h4>
-                        <p>I am studying threat awareness, access control, secure configuration, and defensive
-                            practices that help reduce risk and protect systems.</p>
-                    </div>
-                    <div>
-                        <h4>Resilient System Forge</h4>
-                        <p>I am exploring dependable software design by anticipating failure, protecting important
-                            resources, and treating security as part of a system from the start.</p>
-                    </div>
-                    <div>
-                        <h4>AI/ML Research Path</h4>
-                        <p>I am studying AI/ML and exploring how models can address practical problems while
-                            keeping reliability, responsible use, and security in view.</p>
+                    <div class="training-grid">
+                        <div class="training-item">
+                            <span class="training-num">01</span>
+                            <h4>Hunter's Fieldcraft</h4>
+                            <p>I am deepening my understanding of operating systems, Linux, and networking while
+                                practicing structured ways to investigate system behavior and troubleshoot problems.</p>
+                        </div>
+                        <div class="training-item">
+                            <span class="training-num">02</span>
+                            <h4>Security Studies</h4>
+                            <p>I am studying threat awareness, access control, secure configuration, and defensive
+                                practices that help reduce risk and protect systems.</p>
+                        </div>
+                        <div class="training-item">
+                            <span class="training-num">03</span>
+                            <h4>Resilient System Forge</h4>
+                            <p>I am exploring dependable software design by anticipating failure, protecting important
+                                resources, and treating security as part of a system from the start.</p>
+                        </div>
+                        <div class="training-item">
+                            <span class="training-num">04</span>
+                            <h4>AI/ML Research Path</h4>
+                            <p>I am studying AI/ML and exploring how models can address practical problems while
+                                keeping reliability, responsible use, and security in view.</p>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    
+        <section id="quests" class="quests-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-index">02 // DEPLOYMENTS</span>
+                    <h2 class="section-title">QUESTS</h2>
+                </div>
 
-    <section id="quests" class="quests-section">
-        <div class="container">
-            <h2 class="section-title glow-text">QUESTS</h2>
-            <div class="quests-grid">
-                
-                <div class="quest-card">
-                    <div class="quest-card-inner">
-                        
-                        <div class="quest-card-front">
-                            <div class="quest-image" style="text-align: center;">
-                                <img src="banner (2).png" width="300" height="120" alt="Music-Bot">
-                                <div class="quest-difficulty s-rank">S-Rank</div>
-                            </div>
-                            <div class="quest-info">
-                                <h3>Discord Music Bot</h3>
-                                <p>I built a Discord music bot with 42 slash commands for YouTube playback, playlists,
-                                    queues, and audio effects.</p>
-                                <div class="quest-rewards">
-                                    <span>Python</span>
-                                    <span>Discord.py</span>
-                                    <span>YouTube API</span>
-                                    <span>FFmpeg</span>
+                <div class="quests-grid">
+                    <!-- Quest 1 -->
+                    <article class="quest-card reveal" style="--delay: 0.05s">
+                        <div class="quest-card-inner">
+                            <div class="quest-card-front spotlight-card">
+                                <div class="quest-image">
+                                    <img src="banner (2).png" width="300" height="160" alt="Discord Music Bot">
+                                    <div class="quest-difficulty s-rank">S-Rank</div>
                                 </div>
-                                <a href="#" class="quest-button flip-button">View Quest Details</a>
+                                <div class="quest-info">
+                                    <h3>Discord Music Bot</h3>
+                                    <p>I built a Discord music bot with 42 slash commands for YouTube playback, playlists,
+                                        queues, and audio effects.</p>
+                                    <div class="quest-rewards">
+                                        <span>Python</span>
+                                        <span>Discord.py</span>
+                                        <span>YouTube API</span>
+                                        <span>FFmpeg</span>
+                                    </div>
+                                    <button type="button" class="quest-button flip-button">
+                                        <span>View Quest Details</span>
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="quest-card-back">
+                                <div class="quest-back-header">
+                                    <h3 class="quest-title">Discord Music Bot</h3>
+                                    <span class="quest-difficulty-inline s-rank">S-Rank</span>
+                                </div>
+                                <div class="quest-description">
+                                    <p>I developed this Discord music bot to provide a smooth playback experience for
+                                        Discord communities. Its 42 slash commands let users play music from YouTube,
+                                        manage playlists, control playback, and apply audio effects.</p>
+                                    <p>Key features include:</p>
+                                    <ul>
+                                        <li>Advanced queue management system</li>
+                                        <li>Support for YouTube playlists and search</li>
+                                        <li>Real-time audio effects processing</li>
+                                        <li>User permission management</li>
+                                        <li>Custom prefix configuration</li>
+                                        <li>Server-specific settings</li>
+                                    </ul>
+                                    <p>I brought command handling, queue management, and audio playback together to
+                                        support busy Discord communities while keeping interactions responsive and
+                                        organized.</p>
+                                </div>
+
+                                <div class="quest-technologies">
+                                    <h4>Technologies Used</h4>
+                                    <p>Python, Discord.py, YouTube API, FFmpeg, Redis, Docker</p>
+                                </div>
+
+                                <div class="quest-back-actions">
+                                    <a href="https://github.com/Kartik-spec02/discord-music-bot" class="quest-github-link"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                    </a>
+                                    <button type="button" class="flip-back-button">Return</button>
+                                </div>
                             </div>
                         </div>
+                    </article>
 
-                        
-                        <div class="quest-card-back">
-                            <h3 class="quest-title">Discord Music Bot</h3>
-                            <div class="quest-description">
-                                <p>I developed this Discord music bot to provide a smooth playback experience for
-                                    Discord communities. Its 42 slash commands let users play music from YouTube,
-                                    manage playlists, control playback, and apply audio effects.</p>
-
-                                <p>Key features include:</p>
-                                <ul>
-                                    <li>Advanced queue management system</li>
-                                    <li>Support for YouTube playlists and search</li>
-                                    <li>Real-time audio effects processing</li>
-                                    <li>User permission management</li>
-                                    <li>Custom prefix configuration</li>
-                                    <li>Server-specific settings</li>
-                                </ul>
-
-                                <p>I brought command handling, queue management, and audio playback together to
-                                    support busy Discord communities while keeping interactions responsive and
-                                    organized.</p>
+                    <!-- Quest 2 -->
+                    <article class="quest-card reveal" style="--delay: 0.14s">
+                        <div class="quest-card-inner">
+                            <div class="quest-card-front spotlight-card">
+                                <div class="quest-image">
+                                    <img src="verdict desk.png" width="380" height="200" alt="Verdict Desk">
+                                    <div class="quest-difficulty a-rank">A-Rank</div>
+                                </div>
+                                <div class="quest-info">
+                                    <h3>Verdict Desk</h3>
+                                    <p>I built a travel-rights workspace for disrupted journeys, with plain-English
+                                        guidance, evidence checklists, and ready-to-use claim letters.</p>
+                                    <div class="quest-rewards">
+                                        <span>JavaScript</span>
+                                        <span>HTML/CSS</span>
+                                        <span>Supabase</span>
+                                        <span>Optional Gemini API</span>
+                                    </div>
+                                    <button type="button" class="quest-button flip-button">
+                                        <span>View Quest Details</span>
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
                             </div>
 
-                            <div class="quest-technologies">
-                                <h4>Technologies Used:</h4>
-                                <p>Python, Discord.py, YouTube API, FFmpeg, Redis, Docker</p>
+                            <div class="quest-card-back">
+                                <div class="quest-back-header">
+                                    <h3 class="quest-title">Verdict Desk</h3>
+                                    <span class="quest-difficulty-inline a-rank">A-Rank</span>
+                                </div>
+                                <div class="quest-description">
+                                    <p>I built Verdict Desk as a travel-rights workspace for disrupted journeys across
+                                        flights, trains, buses, cabs/metro, and hotel stays. It explains relevant rights
+                                        in plain English and provides source or rule references.</p>
+                                    <p>I designed it to give travelers practical next steps for delays, cancellations,
+                                        refunds, baggage, fares, and hotel-room problems, along with an evidence checklist
+                                        to help prepare a claim.</p>
+                                    <ul>
+                                        <li>Generate claim letters to copy or export as PDF</li>
+                                        <li>Browse searchable rights guidance or try realistic demo journeys</li>
+                                        <li>Save cases locally as a guest or remotely when signed in</li>
+                                        <li>Use offline-first caching and an assistant with a rule-based fallback</li>
+                                    </ul>
+                                    <p>I made Gemini integration optional for assistant responses. Verdict Desk is an
+                                        informational tool, so I encourage users to confirm outcomes with the relevant
+                                        provider.</p>
+                                </div>
+
+                                <div class="quest-technologies">
+                                    <h4>Technologies Used</h4>
+                                    <p>JavaScript, HTML, CSS, Supabase auth &amp; storage, optional Gemini API, service-worker caching</p>
+                                </div>
+
+                                <div class="quest-back-actions">
+                                    <a href="https://github.com/Kartik-spec02/verdict-desk" class="quest-github-link"
+                                        target="_blank" rel="noopener noreferrer">
+                                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                    </a>
+                                    <button type="button" class="flip-back-button">Return</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Quest 3 -->
+                    <article class="quest-card reveal" style="--delay: 0.23s">
+                        <div class="quest-card-inner">
+                            <div class="quest-card-front spotlight-card">
+                                <div class="quest-image">
+                                    <img src="devarena-coming.png" width="380" height="200" alt="DevArena coding battleground">
+                                    <div class="quest-difficulty b-rank">Coming Soon</div>
+                                </div>
+                                <div class="quest-info">
+                                    <h3>DevArena</h3>
+                                    <p>I'm developing a live coding arena for head-to-head duels, browser challenges, and
+                                        leaderboards.</p>
+                                    <div class="quest-rewards">
+                                        <span>React</span>
+                                        <span>TypeScript</span>
+                                        <span>Socket.io</span>
+                                    </div>
+                                    <button type="button" class="quest-button flip-button">
+                                        <span>View Quest Details</span>
+                                        <i class="fas fa-arrow-right" aria-hidden="true"></i>
+                                    </button>
+                                </div>
                             </div>
 
-                            <a href="https://github.com/Kartik-spec02/discord-music-bot" class="quest-github-link"
-                                target="_blank">
-                                <i class="fab fa-github"></i> View on GitHub
-                            </a>
+                            <div class="quest-card-back">
+                                <div class="quest-back-header">
+                                    <h3 class="quest-title">DevArena</h3>
+                                    <span class="quest-difficulty-inline b-rank">Coming Soon</span>
+                                </div>
+                                <div class="quest-description">
+                                    <p>I'm building DevArena as a multiplayer coding battleground for head-to-head
+                                        programming contests. Players will compete in live rooms using an in-browser
+                                        Monaco editor and track their progress on leaderboards.</p>
+                                    <ul>
+                                        <li>AI can generate challenges based on player ELO and selected difficulty</li>
+                                        <li>At battle end, AI can compare submissions and provide winner analysis and
+                                            individual feedback</li>
+                                        <li>When AI is unavailable, the app falls back to its problem library and
+                                            deterministic scoring</li>
+                                        <li>Optional Judge0 integration supports code execution with a resilient fallback</li>
+                                    </ul>
+                                    <p>I have marked this portfolio tile Coming Soon while I continue developing the
+                                        project.</p>
+                                </div>
 
-                            <button class="flip-back-button">Return</button>
+                                <div class="quest-technologies">
+                                    <h4>Technologies Used</h4>
+                                    <p>React, Vite, TypeScript, Monaco Editor, Express, Socket.io, JWT, optional Judge0</p>
+                                </div>
+
+                                <div class="quest-back-actions">
+                                    <button type="button" class="quest-github-link devarena-coming-soon-trigger">
+                                        <i class="fab fa-github" aria-hidden="true"></i> GitHub
+                                    </button>
+                                    <button type="button" class="flip-back-button">Return</button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <dialog id="devArenaComingSoonDialog" class="coming-soon-dialog"
+            aria-labelledby="devArenaComingSoonTitle" aria-describedby="devArenaComingSoonDescription">
+            <span class="dialog-tag">SYSTEM NOTICE</span>
+            <h2 id="devArenaComingSoonTitle">DevArena is Coming Soon!</h2>
+            <p id="devArenaComingSoonDescription">A multiplayer coding battleground is in the works, featuring live
+                1v1 coding duels, AI-assisted challenges, and leaderboards. Check back soon for its launch.</p>
+            <button type="button" class="coming-soon-dialog-close">Got it</button>
+        </dialog>
+
+        <dialog id="questSentDialog" class="coming-soon-dialog"
+            aria-labelledby="questSentTitle" aria-describedby="questSentDescription">
+            <span class="dialog-tag">SYSTEM NOTIFICATION</span>
+            <h2 id="questSentTitle">Quest Sent</h2>
+            <p id="questSentDescription">Quest has been sent and the developer will contact you soon.</p>
+            <button type="button" class="coming-soon-dialog-close">Got it</button>
+        </dialog>
+
+        <section id="backstory" class="backstory-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-index">03 // CHRONICLE</span>
+                    <h2 class="section-title">DEVELOPER BACKSTORY</h2>
+                </div>
+                <div class="backstory-content">
+                    <div class="backstory-image reveal">
+                        <span class="corner tl"></span>
+                        <span class="corner br"></span>
+                        <img src="monarch2-soft.jpg" height="400" alt="Shadow Developer portrait">
+                    </div>
+                    <div class="backstory-text reveal">
+                        <p>Every hunter begins by learning the dungeon. My journey combines a strong systems
+                            foundation with studies in cybersecurity and AI/ML. I am interested in how operating
+                            systems, networks, and intelligent applications work—and how they can be made safer and
+                            more dependable.</p>
+                        <p>My cybersecurity learning path includes defensive security, access control, Linux, and
+                            secure configuration. Alongside that, AI/ML studies and hands-on projects help me explore
+                            how intelligent features can solve practical problems.</p>
+                        <p>A central goal of mine is building resilient systems: understanding users, dependencies,
+                            failure modes, and safeguards, then designing for security and reliability from the start.
+                            Each project and learning challenge adds a new skill to the Shadow Developer's arsenal.</p>
+                        <div class="signature">
+                            <span>— Shadow Developer</span>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                
-                <div class="quest-card">
-                    <div class="quest-card-inner">
-                        
-                        <div class="quest-card-front">
-                            <div class="quest-image">
-                                <img src="verdict desk.png" width="380" height="200" alt="Verdict Desk">
-                                <div class="quest-difficulty a-rank">A-Rank</div>
-                            </div>
-                            <div class="quest-info">
-                                <h3>Verdict Desk</h3>
-                                <p>I built a travel-rights workspace for disrupted journeys, with plain-English
-                                    guidance, evidence checklists, and ready-to-use claim letters.</p>
-                                <div class="quest-rewards">
-                                    <span>JavaScript</span>
-                                    <span>HTML/CSS</span>
-                                    <span>Supabase</span>
-                                    <span>Optional Gemini API</span>
-                                </div>
-                                <a href="#" class="quest-button flip-button">View Quest Details</a>
-                            </div>
-                        </div>
-
-                        
-                        <div class="quest-card-back">
-                            <h3 class="quest-title">Verdict Desk</h3>
-                            <div class="quest-description">
-                                <p>I built Verdict Desk as a travel-rights workspace for disrupted journeys across
-                                    flights, trains, buses, cabs/metro, and hotel stays. It explains relevant rights
-                                    in plain English and provides source or rule references.</p>
-                                <p>I designed it to give travelers practical next steps for delays, cancellations,
-                                    refunds, baggage, fares, and hotel-room problems, along with an evidence checklist
-                                    to help prepare a claim.</p>
-                                <ul>
-                                    <li>Generate claim letters to copy or export as PDF</li>
-                                    <li>Browse searchable rights guidance or try realistic demo journeys</li>
-                                    <li>Save cases locally as a guest or remotely when signed in</li>
-                                    <li>Use offline-first caching and an assistant with a rule-based fallback</li>
-                                </ul>
-                                <p>I made Gemini integration optional for assistant responses. Verdict Desk is an
-                                    informational tool, so I encourage users to confirm outcomes with the relevant
-                                    provider.</p>
-                            </div>
-
-                            <div class="quest-technologies">
-                                <h4>Technologies Used:</h4>
-                                <p>JavaScript, HTML, CSS, Supabase authentication and storage, optional Gemini API,
-                                    and service-worker caching</p>
-                            </div>
-
-                            <a href="https://github.com/Kartik-spec02/verdict-desk" class="quest-github-link"
-                                target="_blank" rel="noopener noreferrer">
-                                <i class="fab fa-github"></i> View on GitHub
-                            </a>
-
-                            <button class="flip-back-button">Return</button>
-                        </div>
-                    </div>
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-index">04 // TRANSMISSION</span>
+                    <h2 class="section-title">SEND SYSTEM MESSAGE</h2>
                 </div>
-
-                
-                <div class="quest-card">
-                    <div class="quest-card-inner">
-                        <!-- Front of card -->
-                        <div class="quest-card-front">
-                            <div class="quest-image">
-                                <img src="devarena-coming.png" width="380" height="200" alt="DevArena coding battleground">
-                                <div class="quest-difficulty b-rank">Coming Soon</div>
-                            </div>
-                            <div class="quest-info">
-                                <h3>DevArena</h3>
-                                <p>I'm developing a live coding arena for head-to-head duels, browser challenges, and
-                                    leaderboards.</p>
-                                <div class="quest-rewards">
-                                    <span>React</span>
-                                    <span>TypeScript</span>
-                                    <span>Socket.io</span>
-                                </div>
-                                <a href="#" class="quest-button flip-button">View Quest Details</a>
-                            </div>
-                        </div>
-
-                       
-                        <div class="quest-card-back">
-                            <h3 class="quest-title">DevArena</h3>
-                            <div class="quest-description">
-                                <p>I'm building DevArena as a multiplayer coding battleground for head-to-head
-                                    programming contests. Players will compete in live rooms using an in-browser
-                                    Monaco editor and track their progress on leaderboards.</p>
-                                <ul>
-                                    <li>AI can generate challenges based on player ELO and selected difficulty</li>
-                                    <li>At battle end, AI can compare submissions and provide winner analysis and
-                                        individual feedback</li>
-                                    <li>When AI is unavailable, the app falls back to its problem library and
-                                        deterministic scoring</li>
-                                    <li>Optional Judge0 integration supports code execution with a resilient fallback</li>
-                                </ul>
-                                <p>I have marked this portfolio tile Coming Soon while I continue developing the
-                                    project.</p>
-                            </div>
-
-                            <div class="quest-technologies">
-                                <h4>Technologies Used:</h4>
-                                <p>React, Vite, TypeScript, Monaco Editor, Express, Socket.io, JWT, optional Judge0</p>
-                            </div>
-
-                            <button type="button" class="quest-github-link devarena-coming-soon-trigger">
-                                <i class="fab fa-github"></i> View on GitHub
+                <div class="contact-container">
+                    <div class="contact-info reveal">
+                        <h3>Summon the Shadows</h3>
+                        <p>I'm open to conversations about cybersecurity, AI/ML, resilient systems, collaboration, and
+                            opportunities to keep learning. Send a message through the system to start a discussion.</p>
+                        <div class="contact-methods">
+                            <button type="button" class="contact-method copy-trigger" data-copy="shivaaay1706@gmail.com">
+                                <span class="method-icon"><i class="fas fa-envelope" aria-hidden="true"></i></span>
+                                <span class="method-text">shivaaay1706@gmail.com</span>
+                                <span class="copy-hint">Copy</span>
                             </button>
-
-                            <button class="flip-back-button">Return</button>
+                            <button type="button" class="contact-method copy-trigger" data-copy="+91-9263146769">
+                                <span class="method-icon"><i class="fas fa-phone" aria-hidden="true"></i></span>
+                                <span class="method-text">+91-9263146769</span>
+                                <span class="copy-hint">Copy</span>
+                            </button>
+                        </div>
+                        <div class="social-links">
+                            <a href="https://github.com/Kartik-spec02" class="social-link" target="_blank"
+                                rel="noopener noreferrer" aria-label="GitHub">
+                                <i class="fab fa-github" aria-hidden="true"></i>
+                            </a>
+                            <a href="https://www.linkedin.com/in/kartavya-kumar-8169b2364/" class="social-link"
+                                target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin" aria-hidden="true"></i>
+                            </a>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
 
-    <dialog id="devArenaComingSoonDialog" class="coming-soon-dialog"
-        aria-labelledby="devArenaComingSoonTitle" aria-describedby="devArenaComingSoonDescription">
-        <h2 id="devArenaComingSoonTitle">DevArena is Coming Soon!</h2>
-        <p id="devArenaComingSoonDescription">A multiplayer coding battleground is in the works, featuring live
-            1v1 coding duels, AI-assisted challenges, and leaderboards. Check back soon for its launch.</p>
-        <button type="button" class="coming-soon-dialog-close">Got it</button>
-    </dialog>
+                    <form class="contact-form spotlight-card reveal" action="https://formsubmit.co/shivaaay1706@gmail.com"
+                        method="POST" id="contactForm">
+                        <input type="text" name="_honey" style="display:none">
+                        <input type="hidden" name="_captcha" value="false">
+                        <input type="hidden" name="_subject" value="New Shadow Developer Quest Request!">
 
-    
-    <section id="backstory" class="backstory-section">
-        <div class="container">
-            <h2 class="section-title glow-text">DEVELOPER BACKSTORY</h2>
-            <div class="backstory-content">
-                <div class="backstory-image">
-                    <img src="monarch2-soft.jpg" height="400" alt="Shadow Developer portrait">
-                </div>
-                <div class="backstory-text">
-                    <p>Every hunter begins by learning the dungeon. My journey combines a strong systems
-                        foundation with studies in cybersecurity and AI/ML. I am interested in how operating
-                        systems, networks, and intelligent applications work—and how they can be made safer and
-                        more dependable.</p>
-                    <p>My cybersecurity learning path includes defensive security, access control, Linux, and
-                        secure configuration. Alongside that, AI/ML studies and hands-on projects help me explore
-                        how intelligent features can solve practical problems.</p>
-                    <p>A central goal of mine is building resilient systems: understanding users, dependencies,
-                        failure modes, and safeguards, then designing for security and reliability from the start.
-                        Each project and learning challenge adds a new skill to the Shadow Developer's arsenal.</p>
-                    <div class="signature">
-                        <span>- Shadow Developer</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    
-    <section id="contact" class="contact-section">
-        <div class="container">
-            <h2 class="section-title glow-text">SEND SYSTEM MESSAGE</h2>
-            <div class="contact-container">
-                <div class="contact-info">
-                    <h3>Summon the Shadows</h3>
-                    <p>I'm open to conversations about cybersecurity, AI/ML, resilient systems, collaboration, and
-                        opportunities to keep learning. Send a message through the system to start a discussion.</p>
-                    <div class="contact-methods">
-                        <div class="contact-method">
-                            <i class="fas fa-envelope"></i>
-                            <span>shivaaay1706@gmail.com</span>
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Your Name" required>
                         </div>
-                        <div class="contact-method">
-                            <i class="fas fa-phone"></i>
-                            <span>+91-9263146769</span>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="Your Email" required>
                         </div>
-                    </div>
-                    <div class="social-links">
-                        <a href="https://github.com/Kartik-spec02" class="social-link" target="_blank"
-                            rel="noopener noreferrer" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/kartavya-kumar-8169b2364/" class="social-link"
-                            target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i
-                                class="fab fa-linkedin"></i></a>
-                    </div>
+                        <div class="form-group">
+                            <input type="text" name="subject" placeholder="Quest Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Your System Message" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">
+                            <span>Send Message</span>
+                            <i class="fas fa-paper-plane" aria-hidden="true"></i>
+                        </button>
+                    </form>
                 </div>
-                
-                <form class="contact-form" action="https://formsubmit.co/shivaaay1706@gmail.com" method="POST"
-                    id="contactForm">
-                    
-                    <input type="text" name="_honey" style="display:none">
-
-                    
-                    <input type="hidden" name="_captcha" value="false">
-
-                    <input type="hidden" name="_subject" value="New Shadow Developer Quest Request!">
-
-                    <div class="form-group">
-                        <input type="text" name="name" placeholder="Your Name" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="email" name="email" placeholder="Your Email" required>
-                    </div>
-                    <div class="form-group">
-                        <input type="text" name="subject" placeholder="Quest Subject" required>
-                    </div>
-                    <div class="form-group">
-                        <textarea name="message" placeholder="Your System Message" required></textarea>
-                    </div>
-                    <button type="submit" class="submit-button">Send Message</button>
-                </form>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
-    
     <footer class="hunter-footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-logo">
                     <span class="glow">SHADOW DEVELOPER</span>
-                    <span class="rank">| S-Rank Developer</span>
+                    <span class="rank">// S-Rank Developer</span>
                 </div>
                 <div class="footer-links">
                     <a href="#status">Status</a>
@@ -488,101 +571,13 @@
                 </div>
                 <div class="footer-copyright">
                     <p>&copy; 2026 Shadow Developer. All rights reserved.</p>
-                    <p>"The weak should fear the strong."</p>
+                    <p class="footer-quote">"The weak should fear the strong."</p>
                 </div>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const bgMusic = document.getElementById('bgMusic');
-            bgMusic.volume = 0.5;
-
-            
-            const muteBtn = document.createElement('button');
-            muteBtn.id = 'musicToggle';
-            muteBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
-            muteBtn.style.position = 'fixed';
-            muteBtn.style.zIndex = '1000';
-            muteBtn.style.background = 'rgba(74, 45, 120, 0.18)';
-            muteBtn.style.border = '1px solid rgba(156, 128, 210, 0.3)';
-            muteBtn.style.borderRadius = '50%';
-            muteBtn.style.color = 'white';
-            muteBtn.style.cursor = 'pointer';
-            muteBtn.style.display = 'flex';
-            muteBtn.style.alignItems = 'center';
-            muteBtn.style.justifyContent = 'center';
-            muteBtn.style.width = '36px';
-            muteBtn.style.height = '36px';
-            muteBtn.style.fontSize = '1rem';
-            muteBtn.style.boxShadow = '0 0 8px rgba(74, 45, 120, 0.16)';
-            muteBtn.style.backdropFilter = 'blur(5px)';
-            muteBtn.style.transition = 'all 0.3s ease';
-
-            
-            function positionButton() {
-                const nav = document.querySelector('.hunter-header');
-                if (nav) {
-                    const navHeight = nav.offsetHeight;
-                    muteBtn.style.top = `${navHeight + 15}px`; // 15px padding below nav
-                    muteBtn.style.right = '20px';
-                }
-            }
-
-            
-            positionButton();
-            document.body.appendChild(muteBtn);
-
-            
-            window.addEventListener('resize', positionButton);
-
-            
-            window.addEventListener('scroll', function () {
-                const currentScroll = window.pageYOffset;
-
-                if (currentScroll <= 50) {
-                    
-                    muteBtn.style.opacity = '1';
-                    muteBtn.style.pointerEvents = 'auto';
-                    muteBtn.style.transform = 'translateY(0)';
-                } else {
-                
-                    muteBtn.style.opacity = '0';
-                    muteBtn.style.pointerEvents = 'none';
-                    muteBtn.style.transform = 'translateY(-10px)';
-                }
-            });
-
-            if (sessionStorage.getItem('visitedWelcome') === 'true') {
-                bgMusic.play().catch(e => {
-                    muteBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
-                });
-                sessionStorage.removeItem('visitedWelcome');
-            }
-
-            muteBtn.addEventListener('click', function () {
-                bgMusic.muted = !bgMusic.muted;
-                muteBtn.innerHTML = bgMusic.muted ?
-                    '<i class="fas fa-volume-mute"></i>' :
-                    '<i class="fas fa-volume-up"></i>';
-
-                muteBtn.style.transform = 'scale(0.9)';
-                setTimeout(() => {
-                    muteBtn.style.transform = 'scale(1)';
-                }, 100);
-            });
-
-            if (window.innerWidth <= 375) {
-                muteBtn.style.width = '32px';
-                muteBtn.style.height = '32px';
-                muteBtn.style.fontSize = '0.85rem';
-                muteBtn.style.right = '15px';
-            }
-        });
-    </script>
 </body>
 
 </html>
