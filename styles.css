@@ -818,14 +818,14 @@ section {
 
 .quest-card {
     perspective: 1200px;
-    min-height: 465px;
+    min-height: 490px;
 }
 
 .quest-card-inner {
     position: relative;
     width: 100%;
     height: 100%;
-    min-height: 465px;
+    min-height: 490px;
     transform-style: preserve-3d;
     transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1492,6 +1492,7 @@ body.light-theme .form-group textarea {
     .logo .rank { font-size: 0.58rem; }
     .profile-image { width: 230px; height: 230px; }
     .profile-aura { width: 250px; height: 250px; }
+    .quest-card, .quest-card-inner { min-height: 540px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
